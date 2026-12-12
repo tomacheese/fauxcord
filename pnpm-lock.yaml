@@ -197,9 +197,6 @@ importers:
       hono:
         specifier: 4.13.23
         version: 4.13.23
-      tsx:
-        specifier: 4.23.15
-        version: 4.23.15
       ws:
         specifier: 8.23.1
         version: 8.23.1
@@ -234,6 +231,9 @@ importers:
       prettier:
         specifier: 3.10.1
         version: 3.10.1
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
       typescript:
         specifier: 6.0.3
         version: 6.0.3

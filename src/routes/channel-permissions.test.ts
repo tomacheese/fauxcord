@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createChannelPermissionRoutes } from './channel-permissions'
-import { initializeDatabase, closeDatabase } from '../db'
+import { createChannelPermissionRoutes } from './channel-permissions.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
 import {
   seedBot,
   seedGuild,
@@ -9,9 +9,9 @@ import {
   seedMember,
   seedRole,
   createFullTestApp,
-} from '../test-helpers'
-import { getChannel, putChannelOverwrite } from '../services/channels'
-import type { Database } from '../db'
+} from '../test-helpers.js'
+import { getChannel, putChannelOverwrite } from '../services/channels.js'
+import type { Database } from '../db.js'
 
 describe('Channel Permissions API', () => {
   let db: Database

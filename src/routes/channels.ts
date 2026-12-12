@@ -6,30 +6,30 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
 import {
   getChannel,
   updateChannel,
   deleteChannel,
   type ChannelUpdatePayload,
-} from '../services/channels'
-import { getThread } from '../services/threads'
-import { validateChannelUpdate } from '../validators/channel'
-import type { AppEnv } from '../middleware/auth'
-import { requireEntity, parseJsonBody } from '../lib/route-helpers'
-import { createChannelPinRoutes } from './channel-pins'
-import { createChannelMessageRoutes } from './channel-messages'
-import { createChannelReactionRoutes } from './channel-reactions'
-import { createChannelWebhookRoutes } from './channel-webhooks'
-import { createChannelTypingRoutes } from './channel-typing'
-import { createChannelInviteRoutes } from './channel-invites'
-import { createChannelPermissionRoutes } from './channel-permissions'
-import { createChannelThreadRoutes } from './channel-threads'
-import { createChannelFollowRoutes } from './channel-follow'
-import { createChannelVoiceStatusRoutes } from './channel-voice-status'
-import { createChannelRecipientRoutes } from './channel-recipients'
-import { createChannelPollRoutes } from './channel-polls'
+} from '../services/channels.js'
+import { getThread } from '../services/threads.js'
+import { validateChannelUpdate } from '../validators/channel.js'
+import type { AppEnv } from '../middleware/auth.js'
+import { requireEntity, parseJsonBody } from '../lib/route-helpers.js'
+import { createChannelPinRoutes } from './channel-pins.js'
+import { createChannelMessageRoutes } from './channel-messages.js'
+import { createChannelReactionRoutes } from './channel-reactions.js'
+import { createChannelWebhookRoutes } from './channel-webhooks.js'
+import { createChannelTypingRoutes } from './channel-typing.js'
+import { createChannelInviteRoutes } from './channel-invites.js'
+import { createChannelPermissionRoutes } from './channel-permissions.js'
+import { createChannelThreadRoutes } from './channel-threads.js'
+import { createChannelFollowRoutes } from './channel-follow.js'
+import { createChannelVoiceStatusRoutes } from './channel-voice-status.js'
+import { createChannelRecipientRoutes } from './channel-recipients.js'
+import { createChannelPollRoutes } from './channel-polls.js'
 
 /**
  * Creates the channels API routes.

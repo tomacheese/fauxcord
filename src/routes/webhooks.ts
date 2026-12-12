@@ -5,9 +5,9 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import { generateSnowflake } from '../snowflake'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import { generateSnowflake } from '../snowflake.js'
 import {
   getWebhook,
   getWebhookByToken,
@@ -16,21 +16,21 @@ import {
   executeWebhook,
   buildGithubEmbed,
   type GithubWebhookPayload,
-} from '../services/webhooks'
+} from '../services/webhooks.js'
 import {
   getMessage,
   updateMessage,
   deleteMessage,
   createMessage,
-} from '../services/messages'
-import { getChannel } from '../services/channels'
-import { getInteractionFollowupTarget } from '../services/interactions'
+} from '../services/messages.js'
+import { getChannel } from '../services/channels.js'
+import { getInteractionFollowupTarget } from '../services/interactions.js'
 import {
   validateWebhookExecute,
   validateWebhookUpdate,
-} from '../validators/webhook'
-import { isEmptyMessage } from '../validators/message'
-import { parseGithubBody, parseSlackBody } from '../lib/route-helpers'
+} from '../validators/webhook.js'
+import { isEmptyMessage } from '../validators/message.js'
+import { parseGithubBody, parseSlackBody } from '../lib/route-helpers.js'
 
 /**
  * Creates either a webhook-authored message (real webhook) or an

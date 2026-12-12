@@ -1,7 +1,7 @@
 import { GatewayIntentBits } from 'discord-api-types/v10'
-import { gatewayBus } from './bus'
-import { broadcastToAll, broadcastToBot } from './dispatch'
-import type { SessionManager } from './session'
+import { gatewayBus } from './bus.js'
+import { broadcastToAll, broadcastToBot } from './dispatch.js'
+import type { SessionManager } from './session.js'
 
 /**
  * Subscribes to resource-change events on gatewayBus and registers listeners

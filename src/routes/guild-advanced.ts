@@ -1,21 +1,21 @@
 import { Hono } from 'hono'
 import type { Context, MiddlewareHandler } from 'hono'
-import type { Database } from '../db'
-import { runInTransaction } from '../db'
-import { DiscordErrorCode, validationError } from '../errors'
-import type { AppEnv } from '../middleware/auth'
-import { parseJsonBody } from '../lib/route-helpers'
-import { getGuild } from '../services/guilds'
+import type { Database } from '../db.js'
+import { runInTransaction } from '../db.js'
+import { DiscordErrorCode, validationError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth.js'
+import { parseJsonBody } from '../lib/route-helpers.js'
+import { getGuild } from '../services/guilds.js'
 import {
   getGuildMember,
   getGuildMembers,
   updateGuildMember,
-} from '../services/guild-members'
-import { getGuildRoles, getRole, updateRole } from '../services/guild-roles'
-import { listVoiceRegions } from '../services/catalog'
-import { getGuildEmojis } from '../services/guild-emojis'
-import { toThreadMemberObject, toThreadObject } from '../services/threads'
-import type { ThreadMemberRow, ThreadRow } from '../services/threads'
+} from '../services/guild-members.js'
+import { getGuildRoles, getRole, updateRole } from '../services/guild-roles.js'
+import { listVoiceRegions } from '../services/catalog.js'
+import { getGuildEmojis } from '../services/guild-emojis.js'
+import { toThreadMemberObject, toThreadObject } from '../services/threads.js'
+import type { ThreadMemberRow, ThreadRow } from '../services/threads.js'
 import {
   createAutoModerationRule,
   createGuildScheduledEvent,
@@ -58,8 +58,8 @@ import {
   updateGuildSticker,
   updateGuildTemplate,
   updateScheduledEventException,
-} from '../services/guild-advanced'
-import { generateSnowflake } from '../snowflake'
+} from '../services/guild-advanced.js'
+import { generateSnowflake } from '../snowflake.js'
 
 type JsonObject = Record<string, unknown>
 

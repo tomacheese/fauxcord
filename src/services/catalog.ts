@@ -3,7 +3,7 @@
  * Discord response exposes resource relationships.
  */
 
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 
 /** Voice region response exposed by Discord's region catalog endpoints. */
 export interface VoiceRegionObject {

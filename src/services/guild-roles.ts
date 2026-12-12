@@ -4,10 +4,10 @@
  * Provides CRUD operations for guild roles.
  */
 
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 // Used for compile-time type drift detection.
 import type { APIRole } from 'discord-api-types/v10'
-import { gatewayBus } from '../gateway/bus'
+import { gatewayBus } from '../gateway/bus.js'
 
 /**
  * Compile-time guard: ensures the safe-field subset of RoleObject is

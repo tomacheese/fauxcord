@@ -7,9 +7,9 @@
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import { getChannel } from '../services/channels'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import { getChannel } from '../services/channels.js'
 import {
   createThread,
   getThread,
@@ -19,17 +19,17 @@ import {
   removeThreadMember,
   getArchivedThreads,
   searchThreads,
-} from '../services/threads'
+} from '../services/threads.js'
 import {
   validateThreadCreate,
   THREAD_CHANNEL_TYPES,
-} from '../validators/thread'
-import type { AppEnv, BotRecord } from '../middleware/auth'
+} from '../validators/thread.js'
+import type { AppEnv, BotRecord } from '../middleware/auth.js'
 import {
   requireEntity,
   parseJsonBody,
   parseLimitQuery,
-} from '../lib/route-helpers'
+} from '../lib/route-helpers.js'
 
 /**
  * Resolves the authenticated bot's user ID, falling back to a direct token

@@ -7,10 +7,10 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError } from '../errors'
-import { handleInteractionCallback } from '../services/interactions'
-import type { InteractionCallbackPayload } from '../services/interactions'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError } from '../errors.js'
+import { handleInteractionCallback } from '../services/interactions.js'
+import type { InteractionCallbackPayload } from '../services/interactions.js'
 
 /**
  * Creates the Interactions API routes.

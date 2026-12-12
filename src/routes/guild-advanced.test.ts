@@ -1,7 +1,7 @@
 import { inflateSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { Database } from '../db'
-import { closeDatabase } from '../db'
+import type { Database } from '../db.js'
+import { closeDatabase } from '../db.js'
 import {
   createFullTestApp,
   seedBot,
@@ -12,8 +12,8 @@ import {
   seedRole,
   seedScheduledEvent,
   seedVoiceChannel,
-} from '../test-helpers'
-import type { FullTestContext } from '../test-helpers'
+} from '../test-helpers.js'
+import type { FullTestContext } from '../test-helpers.js'
 
 describe('advanced guild routes', () => {
   let context: FullTestContext

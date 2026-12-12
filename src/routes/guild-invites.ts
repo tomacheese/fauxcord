@@ -5,11 +5,11 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode } from '../errors'
-import { getGuild } from '../services/guilds'
-import { getGuildInvites } from '../services/invites'
-import { requireEntity } from '../lib/route-helpers'
+import type { Database } from '../db.js'
+import { DiscordErrorCode } from '../errors.js'
+import { getGuild } from '../services/guilds.js'
+import { getGuildInvites } from '../services/invites.js'
+import { requireEntity } from '../lib/route-helpers.js'
 
 /**
  * Creates the guild invites API routes.

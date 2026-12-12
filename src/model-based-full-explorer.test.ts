@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { MANIFEST } from '../spec/manifest'
-import { createFullTestApp } from './test-helpers'
+import { MANIFEST } from '../spec/manifest.js'
+import { createFullTestApp } from './test-helpers.js'
 import {
   generateFullCoveragePlan,
   runFullCoverageExploration,
-} from './model-based-full-explorer'
+} from './model-based-full-explorer.js'
 
 function normalizePath(path: string): string {
   return path

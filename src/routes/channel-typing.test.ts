@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createChannelTypingRoutes } from './channel-typing'
-import { initializeDatabase, closeDatabase } from '../db'
-import { seedBot, seedGuild, seedChannel } from '../test-helpers'
-import { seedGroupDmChannel } from '../test-helpers'
-import type { Database } from '../db'
+import { createChannelTypingRoutes } from './channel-typing.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import { seedBot, seedGuild, seedChannel } from '../test-helpers.js'
+import { seedGroupDmChannel } from '../test-helpers.js'
+import type { Database } from '../db.js'
 
 describe('Channel Typing API', () => {
   let db: Database

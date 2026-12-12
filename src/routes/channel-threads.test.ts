@@ -5,14 +5,14 @@
  */
 
 import { describe, it, expect } from 'vitest'
-import { createChannelThreadRoutes } from './channel-threads'
+import { createChannelThreadRoutes } from './channel-threads.js'
 import {
   createTestApp,
   seedBot,
   seedGuild,
   seedChannel,
   seedMessage,
-} from '../test-helpers'
+} from '../test-helpers.js'
 
 /**
  * Builds a test app with the thread routes mounted and a seeded bot/guild/channel.

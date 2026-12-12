@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
-import { initializeDatabase } from '../db'
-import { createAuthMiddleware, type AppEnv } from '../middleware/auth'
-import { seedApplicationOwner, seedBot } from '../test-helpers'
-import { createPartnerSdkRoutes } from './partner-sdk'
+import { initializeDatabase } from '../db.js'
+import { createAuthMiddleware, type AppEnv } from '../middleware/auth.js'
+import { seedApplicationOwner, seedBot } from '../test-helpers.js'
+import { createPartnerSdkRoutes } from './partner-sdk.js'
 
 describe('partner SDK routes', () => {
   let app: Hono<AppEnv>

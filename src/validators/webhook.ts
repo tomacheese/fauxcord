@@ -4,7 +4,7 @@
  * Provides validation conforming to Discord API v10 Webhook limits.
  */
 
-import { maxLengthError, typeError, type ValidationErrors } from './common'
+import { maxLengthError, typeError, type ValidationErrors } from './common.js'
 
 /** Webhook limit values */
 export const WEBHOOK_LIMITS = {

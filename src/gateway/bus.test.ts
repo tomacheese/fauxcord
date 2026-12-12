@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { gatewayBus } from './bus'
+import { gatewayBus } from './bus.js'
 
 describe('gatewayBus', () => {
   it('delivers emitted events to registered listeners', () => {

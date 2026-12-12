@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Hono } from 'hono'
-import { versionMiddleware } from './version'
+import { versionMiddleware } from './version.js'
 
 describe('versionMiddleware', () => {
   const app = new Hono()

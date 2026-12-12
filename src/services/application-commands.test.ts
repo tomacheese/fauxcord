@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { initializeDatabase } from '../db'
-import type { Database } from '../db'
-import { seedBot } from '../test-helpers'
+import { initializeDatabase } from '../db.js'
+import type { Database } from '../db.js'
+import { seedBot } from '../test-helpers.js'
 import {
   getCommands,
   getCommand,
@@ -12,7 +12,7 @@ import {
   getAllCommandPermissions,
   getCommandPermissions,
   setCommandPermissions,
-} from './application-commands'
+} from './application-commands.js'
 
 describe('application-commands service (global scope)', () => {
   let db: Database

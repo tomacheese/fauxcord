@@ -2,9 +2,9 @@
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import type { AppEnv } from '../middleware/auth'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth.js'
 import {
   consumeEntitlement,
   createApplicationEmoji,
@@ -24,8 +24,8 @@ import {
   updateApplicationEmoji,
   type EntitlementCreatePayload,
   type RoleConnectionMetadataItem,
-} from '../services/applications'
-import { parseJsonBody } from '../lib/route-helpers'
+} from '../services/applications.js'
+import { parseJsonBody } from '../lib/route-helpers.js'
 
 const UNKNOWN_APPLICATION = 10_002
 const UNKNOWN_ENTITLEMENT = 10_029

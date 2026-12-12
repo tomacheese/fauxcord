@@ -6,17 +6,17 @@
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 import {
   addReaction,
   removeReaction,
   removeEmojiReactions,
   removeAllReactions,
   getReactionUsers,
-} from '../services/reactions'
-import { DiscordErrorCode, discordError } from '../errors'
-import type { AppEnv } from '../middleware/auth'
-import { parseLimitQuery } from '../lib/route-helpers'
+} from '../services/reactions.js'
+import { DiscordErrorCode, discordError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth.js'
+import { parseLimitQuery } from '../lib/route-helpers.js'
 
 /**
  * Safely decodes a percent-encoded emoji path segment. Returns a Discord-format

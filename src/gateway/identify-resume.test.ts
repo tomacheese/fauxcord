@@ -6,9 +6,9 @@ import {
   seedBot,
   seedGuild,
   seedChannel,
-} from '../test-helpers'
-import { GatewayOp, GatewayCloseCode } from './opcodes'
-import { sendReconnect } from './server'
+} from '../test-helpers.js'
+import { GatewayOp, GatewayCloseCode } from './opcodes.js'
+import { sendReconnect } from './server.js'
 
 /**
  * Waits for the next JSON message frame on a websocket.

@@ -6,8 +6,8 @@
  * GET endpoints.
  */
 
-import type { Database } from '../db'
-import { getChannelOverwrites } from './channels'
+import type { Database } from '../db.js'
+import { getChannelOverwrites } from './channels.js'
 
 const ADMINISTRATOR = 1n << 3n
 

@@ -6,10 +6,10 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError } from '../errors'
-import { getPollAnswerVoters, expirePoll } from '../services/polls'
-import { parseLimitQuery } from '../lib/route-helpers'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError } from '../errors.js'
+import { getPollAnswerVoters, expirePoll } from '../services/polls.js'
+import { parseLimitQuery } from '../lib/route-helpers.js'
 
 /**
  * Creates the channel polls API routes.

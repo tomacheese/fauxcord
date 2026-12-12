@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import type { WebSocket } from 'ws'
-import { SessionManager } from './session'
-import { GatewayOp } from './opcodes'
+import { SessionManager } from './session.js'
+import { GatewayOp } from './opcodes.js'
 
 function fakeWs(): WebSocket {
   return { send: vi.fn(), close: vi.fn() } as unknown as WebSocket

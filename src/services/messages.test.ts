@@ -5,10 +5,10 @@ import {
   updateMessage,
   type MessageRow,
   type UserRow,
-} from './messages'
-import { initializeDatabase, closeDatabase, type Database } from '../db'
-import { gatewayBus } from '../gateway/bus'
-import { seedBot, seedGuild, seedChannel } from '../test-helpers'
+} from './messages.js'
+import { initializeDatabase, closeDatabase, type Database } from '../db.js'
+import { gatewayBus } from '../gateway/bus.js'
+import { seedBot, seedGuild, seedChannel } from '../test-helpers.js'
 
 describe('toMessageObject', () => {
   const row: MessageRow = {

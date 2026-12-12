@@ -5,8 +5,8 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
 import {
   getInvite,
   deleteInvite,
@@ -15,12 +15,12 @@ import {
   addInviteTargetUsers,
   removeInviteTargetUsers,
   getInviteTargetUsersJobStatus,
-} from '../services/invites'
+} from '../services/invites.js'
 import {
   parseTargetUsersCsv,
   SNOWFLAKE_PATTERN,
-} from '../validators/invite-target-users'
-import { requireEntity } from '../lib/route-helpers'
+} from '../validators/invite-target-users.js'
+import { requireEntity } from '../lib/route-helpers.js'
 
 /**
  * Extracts the raw `user_ids` array entries from a JSON request body as

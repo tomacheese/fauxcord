@@ -1,14 +1,14 @@
 import { Hono } from 'hono'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createChannelRecipientRoutes } from './channel-recipients'
-import { initializeDatabase, type Database } from '../db'
+import { createChannelRecipientRoutes } from './channel-recipients.js'
+import { initializeDatabase, type Database } from '../db.js'
 import {
   seedGroupDmChannel,
   seedBot,
   seedGuild,
   seedChannel,
-} from '../test-helpers'
-import { createTestUser } from '../services/test-control'
+} from '../test-helpers.js'
+import { createTestUser } from '../services/test-control.js'
 
 let db: Database
 let app: Hono

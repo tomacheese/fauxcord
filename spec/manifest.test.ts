@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { MANIFEST } from './manifest'
-import * as manifestModule from './manifest'
+import { MANIFEST } from './manifest.js'
+import * as manifestModule from './manifest.js'
 
 const HTTP_METHODS = ['get', 'post', 'put', 'patch', 'delete'] as const
 

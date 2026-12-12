@@ -11,7 +11,7 @@ vi.mock('node:timers/promises', () => ({
   setTimeout: (ms: number) => sleepMock(ms),
 }))
 
-const { createLatencyMiddleware } = await import('./latency')
+const { createLatencyMiddleware } = await import('./latency.js')
 
 describe('createLatencyMiddleware', () => {
   it('skips the delay when latency is 0', async () => {

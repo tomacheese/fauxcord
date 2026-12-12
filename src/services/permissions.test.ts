@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { initializeDatabase, type Database } from '../db'
+import { initializeDatabase, type Database } from '../db.js'
 import {
   seedBot,
   seedChannel,
   seedGuild,
   seedMember,
   seedRole,
-} from '../test-helpers'
-import { putChannelOverwrite } from './channels'
+} from '../test-helpers.js'
+import { putChannelOverwrite } from './channels.js'
 import {
   getChannelMemberPermissions,
   getChannelRolePermissions,
   getGuildMemberPermissions,
   getGuildRolePermissions,
-} from './permissions'
+} from './permissions.js'
 
 const ADMINISTRATOR = 1n << 3n
 const ALL = (1n << 64n) - 1n

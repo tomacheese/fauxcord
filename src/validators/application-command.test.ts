@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateApplicationCommandCreate } from './application-command'
+import { validateApplicationCommandCreate } from './application-command.js'
 
 describe('validateApplicationCommandCreate', () => {
   it('accepts a minimal valid CHAT_INPUT command', () => {

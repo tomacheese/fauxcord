@@ -6,7 +6,7 @@
  */
 
 import type { Context, Next } from 'hono'
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 
 /**
  * Path prefixes that do not require authentication

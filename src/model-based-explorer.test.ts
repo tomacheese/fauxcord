@@ -5,8 +5,8 @@ import {
   generateModelOperations,
   runModelScenario,
   runSeededExploration,
-} from './model-based-explorer'
-import type { ModelOperation } from './model-based-explorer'
+} from './model-based-explorer.js'
+import type { ModelOperation } from './model-based-explorer.js'
 
 const PRIMARY_CHANNEL = '333333333333333333'
 const SECONDARY_CHANNEL = '444444444444444444'

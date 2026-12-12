@@ -5,21 +5,21 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import { getChannel } from '../services/channels'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import { getChannel } from '../services/channels.js'
 import {
   getChannelInvites,
   createInvite,
   setInviteTargetUsers,
-} from '../services/invites'
+} from '../services/invites.js'
 import {
   validateInviteCreate,
   type InviteCreatePayload,
-} from '../validators/channel'
-import type { AppEnv, BotRecord } from '../middleware/auth'
-import { requireEntity } from '../lib/route-helpers'
-import { parseTargetUsersCsv } from '../validators/invite-target-users'
+} from '../validators/channel.js'
+import type { AppEnv, BotRecord } from '../middleware/auth.js'
+import { requireEntity } from '../lib/route-helpers.js'
+import { parseTargetUsersCsv } from '../validators/invite-target-users.js'
 
 /**
  * Creates the channel invites API routes.

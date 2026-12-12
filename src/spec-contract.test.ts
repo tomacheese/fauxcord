@@ -39,10 +39,10 @@ const addFormats = _require('ajv-formats') as (
   ajv: InstanceType<typeof Ajv2020>
 ) => void
 
-import { createContractFixture, createFullTestApp } from './test-helpers'
-import { MANIFEST } from '../spec/manifest'
-import type { SpecEndpoint, SpecSuccessBranch } from '../spec/manifest'
-import '../spec/manifest.test'
+import { createContractFixture, createFullTestApp } from './test-helpers.js'
+import { MANIFEST } from '../spec/manifest.js'
+import type { SpecEndpoint, SpecSuccessBranch } from '../spec/manifest.js'
+import '../spec/manifest.test.js'
 
 // ── Ajv setup ────────────────────────────────────────────────────────────────
 

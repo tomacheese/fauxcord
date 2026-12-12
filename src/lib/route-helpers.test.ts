@@ -5,8 +5,8 @@ import {
   parseLimitQuery,
   parseSlackBody,
   parseGithubBody,
-} from './route-helpers'
-import { DiscordErrorCode } from '../errors'
+} from './route-helpers.js'
+import { DiscordErrorCode } from '../errors.js'
 
 describe('requireEntity', () => {
   it('returns the entity when found', async () => {

@@ -5,11 +5,11 @@
  * additional thread-specific columns, plus a `thread_members` join table.
  */
 
-import type { Database } from '../db'
-import { generateSnowflake } from '../snowflake'
-import { toDiscordTimestamp } from '../timestamp'
-import { THREAD_AUTO_ARCHIVE_DURATIONS } from '../validators/thread'
-import { getGuildMember, type GuildMemberObject } from './guild-members'
+import type { Database } from '../db.js'
+import { generateSnowflake } from '../snowflake.js'
+import { toDiscordTimestamp } from '../timestamp.js'
+import { THREAD_AUTO_ARCHIVE_DURATIONS } from '../validators/thread.js'
+import { getGuildMember, type GuildMemberObject } from './guild-members.js'
 
 /** Default thread type when the request omits `type` (Public Thread). */
 const DEFAULT_THREAD_TYPE = 11

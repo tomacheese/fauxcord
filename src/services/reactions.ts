@@ -4,10 +4,10 @@
  * Provides add/remove/list operations for message reactions.
  */
 
-import type { Database } from '../db'
-import type { UserRow } from './messages'
-import { gatewayBus } from '../gateway/bus'
-import { getGuildIdForChannel } from './messages'
+import type { Database } from '../db.js'
+import type { UserRow } from './messages.js'
+import { gatewayBus } from '../gateway/bus.js'
+import { getGuildIdForChannel } from './messages.js'
 
 /**
  * Gets the channel ID that a message belongs to, given its message ID.

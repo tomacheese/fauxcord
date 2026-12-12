@@ -10,7 +10,7 @@ import {
   typeError,
   type FieldError,
   type ValidationErrors,
-} from './common'
+} from './common.js'
 
 /** Guild limit values */
 export const GUILD_LIMITS = {

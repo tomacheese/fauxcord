@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createGuildMemberRoutes } from './guild-members'
-import { initializeDatabase, closeDatabase } from '../db'
-import { seedBot, seedGuild, createFullTestApp } from '../test-helpers'
-import type { Database } from '../db'
+import { createGuildMemberRoutes } from './guild-members.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import { seedBot, seedGuild, createFullTestApp } from '../test-helpers.js'
+import type { Database } from '../db.js'
 
 describe('Guild Members API', () => {
   let db: Database

@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { initializeDatabase } from '../db'
-import type { Database } from '../db'
-import { gatewayBus } from '../gateway/bus'
+import { initializeDatabase } from '../db.js'
+import type { Database } from '../db.js'
+import { gatewayBus } from '../gateway/bus.js'
 import {
   createInteraction,
   getInteractionFollowupTarget,
   handleInteractionCallback,
-} from './interactions'
+} from './interactions.js'
 
 const BASE_URL = 'http://localhost:3000'
 

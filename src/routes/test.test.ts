@@ -1,17 +1,17 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createTestRoutes } from './test'
-import { initializeDatabase, closeDatabase } from '../db'
+import { createTestRoutes } from './test.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
 import {
   seedBot,
   seedGuild,
   seedChannel,
   seedMessage,
   seedWebhook,
-} from '../test-helpers'
-import { createTestUser } from '../services/test-control'
-import { createPoll } from '../services/polls'
-import type { Database } from '../db'
+} from '../test-helpers.js'
+import { createTestUser } from '../services/test-control.js'
+import { createPoll } from '../services/polls.js'
+import type { Database } from '../db.js'
 
 const BASE_URL = 'http://localhost:3000'
 
@@ -398,7 +398,8 @@ describe('Test Control API', () => {
           ],
         }),
       })
-      const { createCommand } = await import('../services/application-commands')
+      const { createCommand } =
+        await import('../services/application-commands.js')
       createCommand(db, '555555555555555555', '666666666666666666', {
         name: 'ping',
         description: 'x',

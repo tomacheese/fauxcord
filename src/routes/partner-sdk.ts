@@ -1,12 +1,12 @@
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db'
-import { discordError, validationError } from '../errors'
-import type { AppEnv } from '../middleware/auth'
+import type { Database } from '../db.js'
+import { discordError, validationError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth.js'
 import {
   acceptsPartnerClient,
   issueProvisionalToken,
   unmergeProvisionalIdentity,
-} from '../services/partner-sdk'
+} from '../services/partner-sdk.js'
 
 const SNOWFLAKE = /^(0|[1-9][0-9]*)$/
 interface PartnerCredentialPayload {

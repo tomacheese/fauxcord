@@ -1,10 +1,15 @@
 import { Hono } from 'hono'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createChannelPollRoutes } from './channel-polls'
-import { initializeDatabase, type Database } from '../db'
-import { seedBot, seedGuild, seedChannel, seedMessage } from '../test-helpers'
-import { createPoll, injectPollVote } from '../services/polls'
-import { createTestUser } from '../services/test-control'
+import { createChannelPollRoutes } from './channel-polls.js'
+import { initializeDatabase, type Database } from '../db.js'
+import {
+  seedBot,
+  seedGuild,
+  seedChannel,
+  seedMessage,
+} from '../test-helpers.js'
+import { createPoll, injectPollVote } from '../services/polls.js'
+import { createTestUser } from '../services/test-control.js'
 
 const BASE_URL = 'http://localhost:3000'
 const botUserId = '111111111111111111'

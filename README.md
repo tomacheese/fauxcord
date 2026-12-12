@@ -57,8 +57,8 @@ curl http://localhost:3000/_mock/health
 # Install dependencies
 pnpm install
 
-# Start the server
-pnpm start
+# Build and start the server
+pnpm build && pnpm start
 
 # Dev mode (auto-restarts on file changes)
 pnpm dev
@@ -207,7 +207,7 @@ You can automatically register Bots, Guilds, and channels at startup.
 
 ```bash
 # Specify via environment variable
-SEED_FILE=/path/to/seed.json pnpm start
+pnpm build && SEED_FILE=/path/to/seed.json pnpm start
 ```
 
 Create a seed file based on `seed.example.json`.

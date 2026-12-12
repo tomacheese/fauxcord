@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { initializeDatabase, closeDatabase } from '../db'
-import type { Database } from '../db'
-import { addMemberRole, removeMemberRole } from './guild-members'
-import { gatewayBus } from '../gateway/bus'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import type { Database } from '../db.js'
+import { addMemberRole, removeMemberRole } from './guild-members.js'
+import { gatewayBus } from '../gateway/bus.js'
 
 describe('Guilds Service', () => {
   let db: Database

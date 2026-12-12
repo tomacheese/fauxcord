@@ -1,7 +1,7 @@
-import { GatewayOp } from './opcodes'
-import { encodePayload } from './protocol'
-import { hasIntent } from './intents'
-import type { Session, SessionManager } from './session'
+import { GatewayOp } from './opcodes.js'
+import { encodePayload } from './protocol.js'
+import { hasIntent } from './intents.js'
+import type { Session, SessionManager } from './session.js'
 
 /**
  * Sends a Dispatch (op0) event to a single session, updating its seq and

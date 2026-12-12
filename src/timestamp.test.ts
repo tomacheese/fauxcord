@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toDiscordTimestamp } from './timestamp'
+import { toDiscordTimestamp } from './timestamp.js'
 
 describe('toDiscordTimestamp', () => {
   it('formats with microsecond precision and a +00:00 offset', () => {

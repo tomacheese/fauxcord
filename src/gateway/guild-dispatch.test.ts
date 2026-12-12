@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import WebSocket from 'ws'
 import { GatewayIntentBits } from 'discord-api-types/v10'
-import { createTestGatewayServer, seedBot, seedGuild } from '../test-helpers'
-import { GatewayOp } from './opcodes'
+import { createTestGatewayServer, seedBot, seedGuild } from '../test-helpers.js'
+import { GatewayOp } from './opcodes.js'
 
 /**
  * Queues every incoming WebSocket message as it arrives, so that messages

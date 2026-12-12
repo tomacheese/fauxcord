@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import WebSocket from 'ws'
-import { GatewayOp } from './gateway/opcodes'
-import { createRealServer } from './test-helpers'
+import { GatewayOp } from './gateway/opcodes.js'
+import { createRealServer } from './test-helpers.js'
 
 const token = 'Bot control-api-token'
 const applicationId = '100000000000000001'

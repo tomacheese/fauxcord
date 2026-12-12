@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createWebhookRoutes } from './webhooks'
-import { initializeDatabase, closeDatabase } from '../db'
-import { createChannelWebhookRoutes } from './channel-webhooks'
-import { seedBot, seedGuild, seedChannel } from '../test-helpers'
+import { createWebhookRoutes } from './webhooks.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import { createChannelWebhookRoutes } from './channel-webhooks.js'
+import { seedBot, seedGuild, seedChannel } from '../test-helpers.js'
 import {
   createInteraction,
   handleInteractionCallback,
-} from '../services/interactions'
-import type { Database } from '../db'
+} from '../services/interactions.js'
+import type { Database } from '../db.js'
 
 const BASE_URL = 'http://localhost:3000'
 const WEBHOOK_ID = '666666666666666666'

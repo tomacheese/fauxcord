@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
-import { initializeDatabase } from '../db'
-import type { Database } from '../db'
-import { createAuthMiddleware, type AppEnv } from '../middleware/auth'
+import { initializeDatabase } from '../db.js'
+import type { Database } from '../db.js'
+import { createAuthMiddleware, type AppEnv } from '../middleware/auth.js'
 import {
   seedBot,
   seedGuild,
   seedScheduledEvent,
   seedStageChannel,
-} from '../test-helpers'
-import { createStageInstanceRoutes } from './stage-instances'
+} from '../test-helpers.js'
+import { createStageInstanceRoutes } from './stage-instances.js'
 
 describe('stage instance routes', () => {
   let app: Hono<AppEnv>

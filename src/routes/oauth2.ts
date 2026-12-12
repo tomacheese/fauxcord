@@ -5,7 +5,7 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 import {
   createAuthCode,
   exchangeAuthCode,
@@ -14,7 +14,7 @@ import {
   getOAuth2Me,
   getOpenIdUserInfo,
   getPublicKeys,
-} from '../services/oauth2'
+} from '../services/oauth2.js'
 
 /**
  * Creates the OAuth2 API routes.

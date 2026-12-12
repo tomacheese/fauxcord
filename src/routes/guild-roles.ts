@@ -5,28 +5,28 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import { generateSnowflake } from '../snowflake'
-import { getGuild } from '../services/guilds'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import { generateSnowflake } from '../snowflake.js'
+import { getGuild } from '../services/guilds.js'
 import {
   getGuildMemberPermissions,
   getGuildRolePermissions,
-} from '../services/permissions'
+} from '../services/permissions.js'
 import {
   getGuildRoles,
   createRole,
   updateRole,
   deleteRole,
-} from '../services/guild-roles'
+} from '../services/guild-roles.js'
 import {
   validateRoleCreate,
   validateRoleUpdate,
   GUILD_LIMITS,
   type RoleCreatePayload,
   type RoleUpdatePayload,
-} from '../validators/guild'
-import { requireEntity, parseJsonBody } from '../lib/route-helpers'
+} from '../validators/guild.js'
+import { requireEntity, parseJsonBody } from '../lib/route-helpers.js'
 
 /**
  * Creates the guild roles API routes.

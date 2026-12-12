@@ -182,7 +182,7 @@ For full details on the test control API → [test-api.md](./test-api.md)
 Instead of calling `/_test/setup` every time, you can load data automatically at startup.
 
 ```bash
-SEED_FILE=/path/to/seed.json pnpm start
+pnpm build && SEED_FILE=/path/to/seed.json pnpm start
 ```
 
 See `seed.example.json` for the format of `seed.json`.
@@ -194,7 +194,7 @@ See `seed.example.json` for the format of `seed.json`.
 If you want to allow access with any token:
 
 ```bash
-DISABLE_AUTH=true pnpm start
+pnpm build && DISABLE_AUTH=true pnpm start
 ```
 
 > Tokens that have been set up continue to work with their registered user information.  

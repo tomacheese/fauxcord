@@ -1,7 +1,7 @@
-import { runInTransaction, type Database } from '../db'
-import { generateSnowflake } from '../snowflake'
-import { getChannel } from './channels'
-import { getUser } from './users'
+import { runInTransaction, type Database } from '../db.js'
+import { generateSnowflake } from '../snowflake.js'
+import { getChannel } from './channels.js'
+import { getUser } from './users.js'
 
 type StringMap = Record<string, string>
 

@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createOAuth2Routes } from './oauth2'
-import { initializeDatabase, closeDatabase } from '../db'
-import { seedBearerCredential, seedBot } from '../test-helpers'
+import { createOAuth2Routes } from './oauth2.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import { seedBearerCredential, seedBot } from '../test-helpers.js'
 import {
   createAuthCode,
   createClientCredentialsToken,
-} from '../services/oauth2'
-import type { Database } from '../db'
+} from '../services/oauth2.js'
+import type { Database } from '../db.js'
 
 describe('OAuth2 API', () => {
   let db: Database

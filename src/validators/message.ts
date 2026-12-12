@@ -4,7 +4,11 @@
  * Provides validation conforming to Discord API v10 message limits.
  */
 
-import { maxLengthError, requiredError, type ValidationErrors } from './common'
+import {
+  maxLengthError,
+  requiredError,
+  type ValidationErrors,
+} from './common.js'
 
 /** Message creation request type */
 export interface MessageCreatePayload {

@@ -5,25 +5,25 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import type { AppEnv } from '../middleware/auth'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import { generateSnowflake } from '../snowflake'
-import { getGuild } from '../services/guilds'
+import type { Database } from '../db.js'
+import type { AppEnv } from '../middleware/auth.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import { generateSnowflake } from '../snowflake.js'
+import { getGuild } from '../services/guilds.js'
 import {
   getGuildEmojis,
   getEmoji,
   createEmoji,
   updateEmoji,
   deleteEmoji,
-} from '../services/guild-emojis'
+} from '../services/guild-emojis.js'
 import {
   validateEmojiCreate,
   validateEmojiUpdate,
   type EmojiCreatePayload,
   type EmojiUpdatePayload,
-} from '../validators/guild'
-import { requireEntity, parseJsonBody } from '../lib/route-helpers'
+} from '../validators/guild.js'
+import { requireEntity, parseJsonBody } from '../lib/route-helpers.js'
 
 /** Minimal bot record shape needed to resolve the emoji creator. */
 interface BotRow {

@@ -4,13 +4,13 @@
  * Provides pin/unpin/list operations for channel message pins.
  */
 
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 import {
   hydrateMessageRow,
   type MessageRow,
   type MessageObject,
-} from './messages'
-import { toDiscordTimestamp } from '../timestamp'
+} from './messages.js'
+import { toDiscordTimestamp } from '../timestamp.js'
 
 /**
  * Retrieves the list of pinned messages.

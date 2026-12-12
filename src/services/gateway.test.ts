@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getGatewayInfo, getGatewayBotInfo } from './gateway'
+import { getGatewayInfo, getGatewayBotInfo } from './gateway.js'
 
 describe('gateway service', () => {
   it('derives a ws:// url from an http:// base url', () => {

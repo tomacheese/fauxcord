@@ -7,9 +7,9 @@
 
 import { Hono } from 'hono'
 import type { Context } from 'hono'
-import type { Database } from '../db'
-import type { AppEnv } from '../middleware/auth'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
+import type { Database } from '../db.js'
+import type { AppEnv } from '../middleware/auth.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
 import {
   getCommands,
   getCommand,
@@ -21,10 +21,10 @@ import {
   getCommandPermissions,
   setCommandPermissions,
   normalizeName,
-} from '../services/application-commands'
-import { validateApplicationCommandCreate } from '../validators/application-command'
-import type { ApplicationCommandCreatePayload } from '../validators/application-command'
-import { getGuild } from '../services/guilds'
+} from '../services/application-commands.js'
+import { validateApplicationCommandCreate } from '../validators/application-command.js'
+import type { ApplicationCommandCreatePayload } from '../validators/application-command.js'
+import { getGuild } from '../services/guilds.js'
 
 /** Shared 400 body for a name-collision on create/update */
 const DUPLICATE_NAME_ERROR = validationError({

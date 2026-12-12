@@ -5,11 +5,11 @@
  * members.
  */
 
-import type { Database } from '../db'
+import type { Database } from '../db.js'
 // Used for compile-time type drift detection.
 import type { APIGuildMember, APIUser } from 'discord-api-types/v10'
-import { gatewayBus } from '../gateway/bus'
-import { toDiscordTimestamp } from '../timestamp'
+import { gatewayBus } from '../gateway/bus.js'
+import { toDiscordTimestamp } from '../timestamp.js'
 
 /**
  * Compile-time guard: ensures the safe-field subset of GuildMemberObject is

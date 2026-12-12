@@ -4,13 +4,13 @@
  * Starts the Hono app and provides a mock server for Discord REST API v10.
  */
 
-import { loadConfig } from './config'
-import { initializeDatabase } from './db'
-import { buildApp } from './app'
-import { sendReconnect } from './gateway/server'
-import { serveWithGateway } from './http-server'
+import { loadConfig } from './config.js'
+import { initializeDatabase } from './db.js'
+import { buildApp } from './app.js'
+import { sendReconnect } from './gateway/server.js'
+import { serveWithGateway } from './http-server.js'
 import { readFile } from 'node:fs/promises'
-import { setupTestEnvironment } from './services/test-control'
+import { setupTestEnvironment } from './services/test-control.js'
 
 const config = loadConfig()
 

@@ -6,14 +6,14 @@
  * carries the poll.
  */
 
-import type { Database } from '../db'
-import { gatewayBus } from '../gateway/bus'
+import type { Database } from '../db.js'
+import { gatewayBus } from '../gateway/bus.js'
 import {
   getMessage,
   getGuildIdForChannel,
   getDispatchMember,
   type MessageObject,
-} from './messages'
+} from './messages.js'
 
 /** Poll answer object for API responses */
 export interface PollAnswerObject {

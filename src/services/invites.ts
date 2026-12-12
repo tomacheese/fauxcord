@@ -4,10 +4,10 @@
  * Provides CRUD operations for channel (guild) invites.
  */
 
-import type { Database } from '../db'
-import { getUser, type UserObject } from './users'
-import { toDiscordTimestamp } from '../timestamp'
-import { TARGET_USERS_CSV_HEADER } from '../validators/invite-target-users'
+import type { Database } from '../db.js'
+import { getUser, type UserObject } from './users.js'
+import { toDiscordTimestamp } from '../timestamp.js'
+import { TARGET_USERS_CSV_HEADER } from '../validators/invite-target-users.js'
 // Used for compile-time type drift detection.
 import type { APIInvite } from 'discord-api-types/v10'
 

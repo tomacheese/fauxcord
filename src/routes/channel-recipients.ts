@@ -7,13 +7,13 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError } from '../errors'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError } from '../errors.js'
 import {
   getChannel,
   addChannelRecipient,
   removeChannelRecipient,
-} from '../services/channels'
+} from '../services/channels.js'
 
 /**
  * Creates the channel recipients API routes.

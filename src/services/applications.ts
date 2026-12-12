@@ -2,8 +2,8 @@
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import type { Database } from '../db'
-import { generateSnowflake } from '../snowflake'
+import type { Database } from '../db.js'
+import { generateSnowflake } from '../snowflake.js'
 
 /** Mutable fields accepted by the application profile endpoints. */
 export interface ApplicationUpdatePayload {

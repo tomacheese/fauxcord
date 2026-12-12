@@ -1,5 +1,5 @@
-import { runInTransaction, type Database } from '../db'
-import { generateSnowflake } from '../snowflake'
+import { runInTransaction, type Database } from '../db.js'
+import { generateSnowflake } from '../snowflake.js'
 
 export interface StageInstanceObject {
   guild_id: string

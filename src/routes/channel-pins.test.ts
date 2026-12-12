@@ -1,10 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createChannelPinRoutes } from './channel-pins'
-import { initializeDatabase, closeDatabase } from '../db'
-import { seedBot, seedGuild, seedChannel, seedMessage } from '../test-helpers'
-import type { Database } from '../db'
-import { createPoll, getPollForMessage } from '../services/polls'
+import { createChannelPinRoutes } from './channel-pins.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import {
+  seedBot,
+  seedGuild,
+  seedChannel,
+  seedMessage,
+} from '../test-helpers.js'
+import type { Database } from '../db.js'
+import { createPoll, getPollForMessage } from '../services/polls.js'
 
 const BASE_URL = 'http://localhost:3000'
 

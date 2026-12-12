@@ -4,7 +4,7 @@ import {
   normalizePermissionOverwrite,
   validateChannelUpdate,
   validateVoiceStatus,
-} from './channel'
+} from './channel.js'
 
 describe('validatePermissionOverwrite', () => {
   it('accepts type 0/1 with numeric-string allow/deny', () => {

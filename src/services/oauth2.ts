@@ -4,8 +4,8 @@
  * Implements the Authorization Code Flow and the Client Credentials Flow.
  */
 
-import type { Database } from '../db'
-import { toDiscordTimestamp } from '../timestamp'
+import type { Database } from '../db.js'
+import { toDiscordTimestamp } from '../timestamp.js'
 
 /** OAuth2 token response type */
 export interface TokenResponse {

@@ -6,25 +6,25 @@
  */
 
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
 import {
   getChannel,
   putChannelOverwrite,
   deleteChannelOverwrite,
   type ChannelObject,
-} from '../services/channels'
+} from '../services/channels.js'
 import {
   getChannelMemberPermissions,
   getChannelRolePermissions,
-} from '../services/permissions'
+} from '../services/permissions.js'
 import {
   validatePermissionOverwrite,
   normalizePermissionOverwrite,
   type PermissionOverwritePayload,
-} from '../validators/channel'
-import { requireEntity, parseJsonBody } from '../lib/route-helpers'
-import type { AppEnv } from '../middleware/auth'
+} from '../validators/channel.js'
+import { requireEntity, parseJsonBody } from '../lib/route-helpers.js'
+import type { AppEnv } from '../middleware/auth.js'
 
 /**
  * Resolves a channel that belongs to a guild, or a 404 response.

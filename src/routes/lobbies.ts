@@ -1,7 +1,7 @@
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db'
-import { DiscordErrorCode, discordError, validationError } from '../errors'
-import type { AppEnv } from '../middleware/auth'
+import type { Database } from '../db.js'
+import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth.js'
 import {
   addOrUpdateMember,
   createLobby,
@@ -14,7 +14,7 @@ import {
   updateLobby,
   updateLobbyChannel,
   updateLobbyMessageModeration,
-} from '../services/lobbies'
+} from '../services/lobbies.js'
 
 const SNOWFLAKE = /^(0|[1-9][0-9]*)$/
 

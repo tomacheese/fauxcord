@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import WebSocket from 'ws'
-import { createTestGatewayServer } from '../test-helpers'
-import { GatewayOp } from './opcodes'
-import { sendReconnect } from './server'
-import { SessionManager } from './session'
+import { createTestGatewayServer } from '../test-helpers.js'
+import { GatewayOp } from './opcodes.js'
+import { sendReconnect } from './server.js'
+import { SessionManager } from './session.js'
 
 describe('Gateway WebSocket handshake', () => {
   let close: (() => Promise<void>) | undefined
@@ -37,8 +37,8 @@ describe('sendReconnect', () => {
   })
 
   it('sends RECONNECT (op7) and closes the session', async () => {
-    const { sendReconnect } = await import('./server')
-    const { seedBot } = await import('../test-helpers')
+    const { sendReconnect } = await import('./server.js')
+    const { seedBot } = await import('../test-helpers.js')
     const server = await createTestGatewayServer()
     close = server.close
     seedBot(server.db, 'Bot reconnecttoken')

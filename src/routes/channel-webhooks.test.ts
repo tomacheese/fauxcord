@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Hono } from 'hono'
-import { createChannelWebhookRoutes } from './channel-webhooks'
-import { initializeDatabase, closeDatabase } from '../db'
-import { seedBot, seedGuild, seedChannel } from '../test-helpers'
-import { generateSnowflake } from '../snowflake'
-import { WEBHOOK_LIMITS } from '../validators/webhook'
-import type { Database } from '../db'
+import { createChannelWebhookRoutes } from './channel-webhooks.js'
+import { initializeDatabase, closeDatabase } from '../db.js'
+import { seedBot, seedGuild, seedChannel } from '../test-helpers.js'
+import { generateSnowflake } from '../snowflake.js'
+import { WEBHOOK_LIMITS } from '../validators/webhook.js'
+import type { Database } from '../db.js'
 
 describe('Channel Webhooks API', () => {
   let db: Database
