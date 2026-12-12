@@ -24,6 +24,8 @@ export interface Config {
   latencyMs: number
   /** Path to a JSON file loaded automatically at startup */
   seedFile: string | undefined
+  /** Deadline for HTTP interaction responses (ms, Discord: 3000) */
+  interactionTimeoutMs: number
 }
 
 /**
@@ -43,6 +45,10 @@ export function loadConfig(): Config {
   const port = Number.parseInt(process.env.PORT ?? '3000', 10)
   const latencyMs = Number.parseInt(process.env.LATENCY_MS ?? '0', 10)
   const logLevel = process.env.LOG_LEVEL ?? 'info'
+  const interactionTimeoutMs = Number.parseInt(
+    process.env.INTERACTION_TIMEOUT_MS ?? '3000',
+    10
+  )
 
   return {
     port: Number.isNaN(port) ? 3000 : port,
@@ -54,5 +60,9 @@ export function loadConfig(): Config {
     disableAuth: process.env.DISABLE_AUTH === 'true',
     latencyMs: Number.isNaN(latencyMs) ? 0 : latencyMs,
     seedFile: process.env.SEED_FILE,
+    interactionTimeoutMs:
+      Number.isNaN(interactionTimeoutMs) || interactionTimeoutMs <= 0
+        ? 3000
+        : interactionTimeoutMs,
   }
 }

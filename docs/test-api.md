@@ -200,18 +200,37 @@ Returns the created message object (same shape as
 
 ## `POST /_test/interactions` — Simulate an interaction
 
-Generates a pseudo-interaction against a registered command (global or
-guild-scoped) and dispatches it to the bot via the Gateway as
-`INTERACTION_CREATE`. Responds `201` immediately with the interaction's
-info; the Gateway dispatch happens asynchronously right after.
+Generates a pseudo-interaction and sends it to the bot:
+
+- **Without an Interactions Endpoint URL** (default): dispatched via the
+  Gateway as `INTERACTION_CREATE`. Responds `201` immediately; the Gateway
+  dispatch happens asynchronously right after.
+- **With an Interactions Endpoint URL** (see below): sent as a signed HTTP
+  `POST` to the bot, like real Discord. The call waits for the bot's answer
+  (up to `INTERACTION_TIMEOUT_MS`, default 3 s) and applies it as the
+  interaction callback. No Gateway event is sent.
+
+The response header `X-Fauxcord-Interaction-Delivery` is `gateway` or `http`.
 
 ```bash
+# Slash command
 curl -X POST http://localhost:3000/_test/interactions \
   -H "Content-Type: application/json" \
   -d '{
     "application_id": "111111111111111111",
     "command_name": "ping",
     "guild_id": "222222222222222222",
+    "channel_id": "333333333333333333"
+  }'
+
+# Button click on a message
+curl -X POST http://localhost:3000/_test/interactions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "application_id": "111111111111111111",
+    "type": 3,
+    "custom_id": "confirm",
+    "message_id": "444444444444444444",
     "channel_id": "333333333333333333"
   }'
 ```
@@ -221,16 +240,77 @@ curl -X POST http://localhost:3000/_test/interactions \
 | Field            | Required | Description                                                        |
 | ---------------- | -------- | ------------------------------------------------------------------ |
 | `application_id` | ✅       | The bot's application ID (same as its `user.id`)                  |
-| `command_name`   | ✅       | Name of a command already registered via the Application Commands API |
-| `type`           | —        | Interaction type (default: `2`, APPLICATION_COMMAND)               |
+| `type`           | —        | `2` APPLICATION_COMMAND (default), `3` MESSAGE_COMPONENT, `4` APPLICATION_COMMAND_AUTOCOMPLETE, `5` MODAL_SUBMIT |
+| `command_name`   | types 2, 4 | Name of a command already registered via the Application Commands API |
+| `options`        | —        | Types 2, 4: command option values, passed through into `data.options` |
+| `custom_id`      | types 3, 5 | `custom_id` of the clicked component or submitted modal           |
+| `component_type` | —        | Type 3: component type (default `2`, button)                       |
+| `values`         | —        | Type 3: selected values of a select menu                           |
+| `message_id`     | —        | Type 3: message the component belongs to; embedded as `message` and edited by an `UPDATE_MESSAGE` (type 7) answer |
+| `components`     | —        | Type 5: submitted modal components, passed through into `data.components` |
 | `guild_id`       | —        | Guild ID. When set, prefers a guild-scoped command match, falling back to a global command of the same name |
 | `channel_id`     | —        | Channel ID the interaction is bound to (needed for `type: 4` callback responses and followups) |
 | `user_id`        | —        | Invoking user ID (auto-generated if omitted)                       |
-| `options`        | —        | Command option values, passed through into the interaction's `data.options` |
 
 **Response**: `201` with the created interaction object (matches the
-Discord `Interaction` shape). `404` (`{"message": "404: Not Found", "code": 0}`)
-when `command_name` does not match any registered command in scope.
+Discord `Interaction` shape). `400` for a missing `command_name` (types 2, 4)
+or `custom_id` (types 3, 5) or an unknown type. `404`
+(`{"message": "404: Not Found", "code": 0}`) when `command_name` does not
+match any registered command in scope, or `message_id` does not exist.
+
+With HTTP delivery, `502` when the bot did not give a valid answer:
+
+```json
+{
+  "message": "502: Interaction delivery failed",
+  "code": 0,
+  "reason": "timeout",
+  "interaction": { "id": "…", "token": "…" }
+}
+```
+
+| `reason`            | Meaning                                                  |
+| ------------------- | -------------------------------------------------------- |
+| `timeout`           | No answer within `INTERACTION_TIMEOUT_MS`                |
+| `network_error`     | Connection failed                                        |
+| `bad_status`        | Non-2xx status (`status` field holds it)                 |
+| `invalid_response`  | Body is not a valid interaction callback (e.g. `{"type":1}` for a non-PING) |
+| `already_responded` | The bot answered through the callback route and then again inline |
+
+An empty 2xx body is accepted: the bot may answer through
+`POST /interactions/:id/:token/callback` instead.
+
+---
+
+## `PUT /_test/applications/:applicationId/interactions-endpoint` — Set the Interactions Endpoint URL
+
+Makes Fauxcord deliver interactions of this application over HTTP instead of
+the Gateway, like the "Interactions Endpoint URL" field in the Developer
+Portal. Every request carries `X-Signature-Ed25519` (signature of
+`X-Signature-Timestamp` + raw body) and `X-Signature-Timestamp`.
+
+```bash
+curl -X PUT http://localhost:3000/_test/applications/111111111111111111/interactions-endpoint \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://localhost:8080/interactions", "verify": true}'
+```
+
+| Field         | Required | Description                                                         |
+| ------------- | -------- | ------------------------------------------------------------------- |
+| `url`         | ✅       | `http(s)` URL of the bot's interactions endpoint                    |
+| `private_key` | —        | Ed25519 private key seed (64 hex chars). Use it to get a fixed public key across restarts. Omitted: an existing key is kept, otherwise a random one is created |
+| `verify`      | —        | `true` runs Discord's check before saving: a signed PING must be answered with `{"type":1}` and a PING with a wrong signature must be rejected with `401` |
+
+**Response**: `200` with `{"application_id", "url", "public_key"}`. Give
+`public_key` to your bot as its public key; `GET /applications/@me` also
+returns it as `verify_key`, next to `interactions_endpoint_url`. `400` for
+invalid fields, or with `"reason"` when `verify` failed (the previous setting
+is kept). `404` for an unknown application.
+
+`GET` on the same path returns the current setting (`404` if none).
+`DELETE` removes it (`204`), so interactions go back to the Gateway.
+Deleting the bot via `DELETE /_test/setup/:token` removes it too;
+`POST /_test/reset` keeps it.
 
 ---
 

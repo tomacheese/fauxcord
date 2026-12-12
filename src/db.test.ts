@@ -1120,3 +1120,48 @@ describe('isolated persistence fixtures', () => {
     await second.cleanup()
   })
 })
+
+describe('interactions schema migration', () => {
+  it('adds interactions.message_id to a database created without it', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'fauxcord-interactions-'))
+    const dbPath = path.join(dir, 'legacy.db')
+    try {
+      const legacy = new BetterSqlite3(dbPath)
+      legacy.exec(`
+        CREATE TABLE interactions (
+          id TEXT PRIMARY KEY,
+          application_id TEXT NOT NULL,
+          token TEXT NOT NULL UNIQUE,
+          type INTEGER NOT NULL,
+          guild_id TEXT,
+          channel_id TEXT,
+          command_id TEXT,
+          data TEXT NOT NULL DEFAULT '{}',
+          user_id TEXT NOT NULL,
+          member_json TEXT,
+          responded INTEGER NOT NULL DEFAULT 0,
+          initial_response_message_id TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+      `)
+      legacy.close()
+
+      const db = initializeDatabase(dbPath)
+      const columns = (
+        db.prepare('PRAGMA table_info(interactions)').all() as {
+          name: string
+        }[]
+      ).map((col) => col.name)
+      expect(columns).toContain('message_id')
+      const endpointTable = db
+        .prepare(
+          "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'interaction_endpoints'"
+        )
+        .get()
+      expect(endpointTable).toBeDefined()
+      db.close()
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})

@@ -11,7 +11,13 @@ import { generateSnowflake } from '../snowflake'
 import { gatewayBus } from '../gateway/bus'
 import { getGuildMember } from './guild-members'
 import { getUser } from './users'
-import { createMessage, type MessageObject } from './messages'
+import {
+  createMessage,
+  getMessage,
+  updateMessage,
+  type MessageObject,
+} from './messages'
+import { getInteractionEndpoint } from './interaction-endpoints'
 
 /** Interaction object for API responses and Gateway dispatch */
 export interface InteractionObject {
@@ -23,6 +29,8 @@ export interface InteractionObject {
   channel_id?: string
   member?: Record<string, unknown>
   user?: Record<string, unknown>
+  /** Message a component interaction was triggered from */
+  message?: MessageObject
   token: string
   version: number
 }
@@ -41,6 +49,7 @@ interface InteractionRow {
   member_json: string | null
   responded: number
   initial_response_message_id: string | null
+  message_id: string | null
   created_at: string
 }
 
@@ -51,11 +60,14 @@ interface InteractionRow {
  * registration rather than a stale snapshot.
  * @param db - Database
  * @param row - DB record
+ * @param baseUrl - Base URL, needed to embed the source message of a
+ * component interaction (omitted: the message is not embedded)
  * @returns Interaction object
  */
 function toInteractionObject(
   db: Database,
-  row: InteractionRow
+  row: InteractionRow,
+  baseUrl?: string
 ): InteractionObject {
   const storedData = JSON.parse(row.data) as Record<string, unknown>
   let data: Record<string, unknown> | undefined
@@ -78,6 +90,8 @@ function toInteractionObject(
     ? getGuildMember(db, row.guild_id, row.user_id)
     : null
   const user = row.guild_id ? null : getUser(db, row.user_id)
+  const message =
+    baseUrl && row.message_id ? getMessage(db, row.message_id, baseUrl) : null
 
   const result: InteractionObject = {
     id: row.id,
@@ -90,6 +104,7 @@ function toInteractionObject(
     ...(row.guild_id && { guild_id: row.guild_id }),
     ...(member && { member: member as unknown as Record<string, unknown> }),
     ...(user && { user: user as unknown as Record<string, unknown> }),
+    ...(message && { message }),
   }
 
   return result
@@ -106,11 +121,17 @@ export interface CreateInteractionParams {
   commandId?: string
   data?: Record<string, unknown>
   userId: string
+  /** Source message of a component interaction */
+  messageId?: string
+  /** Base URL, used to embed the source message */
+  baseUrl?: string
 }
 
 /**
- * Inserts a new interaction row and emits `interaction.create` for Gateway
- * dispatch.
+ * Inserts a new interaction row. When the application has no Interactions
+ * Endpoint URL, `interaction.create` is emitted for Gateway dispatch; with
+ * an endpoint URL the caller delivers it over HTTP instead (real Discord
+ * never sends both).
  * @param db - Database
  * @param params - Interaction creation parameters
  * @returns The created interaction object
@@ -121,8 +142,8 @@ export function createInteraction(
 ): InteractionObject {
   db.prepare(
     `INSERT INTO interactions
-       (id, application_id, token, type, guild_id, channel_id, command_id, data, user_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       (id, application_id, token, type, guild_id, channel_id, command_id, data, user_id, message_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).run(
     params.interactionId,
     params.applicationId,
@@ -132,18 +153,21 @@ export function createInteraction(
     params.channelId ?? null,
     params.commandId ?? null,
     JSON.stringify(params.data ?? {}),
-    params.userId
+    params.userId,
+    params.messageId ?? null
   )
 
   const row = db
     .prepare('SELECT * FROM interactions WHERE id = ?')
     .get(params.interactionId) as InteractionRow
-  const interaction = toInteractionObject(db, row)
+  const interaction = toInteractionObject(db, row, params.baseUrl)
 
-  gatewayBus.emit('interaction.create', {
-    applicationId: params.applicationId,
-    interaction: interaction as unknown as Record<string, unknown>,
-  })
+  if (!getInteractionEndpoint(db, params.applicationId)) {
+    gatewayBus.emit('interaction.create', {
+      applicationId: params.applicationId,
+      interaction: interaction as unknown as Record<string, unknown>,
+    })
+  }
 
   return interaction
 }
@@ -213,8 +237,10 @@ export type InteractionCallbackResult =
 /**
  * Handles POST /interactions/:id/:token/callback. Type 4 (CHANNEL_MESSAGE_
  * WITH_SOURCE) creates a message in the interaction's channel and records
- * it as the initial response; types 5/6/7/9 (deferred/component-ack/modal)
- * only mark the interaction as responded, matching this mock's documented
+ * it as the initial response; type 7 (UPDATE_MESSAGE) edits the source
+ * message of a component interaction; types 5/6/9 (deferred/component-ack/
+ * modal) and type 7 without a source message only mark the interaction as
+ * responded, matching this mock's documented
  * simplification (no placeholder "thinking..." message is modeled).
  * @param db - Database
  * @param interactionId - `:interactionId` route param
@@ -265,6 +291,22 @@ export function handleInteractionCallback(
     ).run(messageId, row.id)
     interaction.response_message_id = messageId
     resource = { type: 4, message }
+  } else if (payload.type === 7 && row.message_id) {
+    const message = updateMessage(
+      db,
+      row.message_id,
+      {
+        content: payload.data?.content,
+        embeds: payload.data?.embeds,
+        flags: payload.data?.flags,
+      },
+      baseUrl
+    )
+    db.prepare('UPDATE interactions SET responded = 1 WHERE id = ?').run(row.id)
+    if (message) {
+      interaction.response_message_id = message.id
+      resource = { type: 7, message }
+    }
   } else {
     db.prepare('UPDATE interactions SET responded = 1 WHERE id = ?').run(row.id)
   }
