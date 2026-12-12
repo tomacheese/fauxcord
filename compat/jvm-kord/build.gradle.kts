@@ -7,7 +7,7 @@
 // kord-rest pulls in transitively.
 plugins {
     application
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 repositories {
