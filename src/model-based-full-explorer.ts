@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-use-before-define -- The full coverage runner keeps scenario handlers together. */
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { randomUUID } from 'node:crypto'
 import WebSocket from 'ws'
 import { GatewayIntentBits } from 'discord-api-types/v10'
@@ -798,17 +797,16 @@ async function runCli(arguments_: string[]): Promise<number> {
   return 0
 }
 
-if (
-  pathToFileURL(path.resolve(process.argv[1] ?? '')).href === import.meta.url
-) {
-  try {
-    // eslint-disable-next-line unicorn/no-top-level-side-effects -- CLI entry point: setting the exit code is the module's purpose when run directly.
-    process.exitCode = await runCli(process.argv.slice(2))
-  } catch (error) {
-    process.stderr.write(
-      `${error instanceof Error ? error.message : String(error)}\n`
-    )
-    // eslint-disable-next-line unicorn/no-top-level-side-effects -- CLI entry point: setting the exit code is the module's purpose when run directly.
-    process.exitCode = 1
-  }
+if (require.main === module) {
+  runCli(process.argv.slice(2)).then(
+    (code) => {
+      process.exitCode = code
+    },
+    (error: unknown) => {
+      process.stderr.write(
+        `${error instanceof Error ? error.message : String(error)}\n`
+      )
+      process.exitCode = 1
+    }
+  )
 }

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { Hono } from 'hono'
+import { createLatencyMiddleware } from './latency'
 
 // Mock node:timers/promises' setTimeout so the test doesn't depend on real
 // wall-clock timing (which is flaky under CI load or timer jitter). This lets
@@ -10,8 +11,6 @@ const sleepMock = vi.fn((ms: number) =>
 vi.mock('node:timers/promises', () => ({
   setTimeout: (ms: number) => sleepMock(ms),
 }))
-
-const { createLatencyMiddleware } = await import('./latency')
 
 describe('createLatencyMiddleware', () => {
   it('skips the delay when latency is 0', async () => {

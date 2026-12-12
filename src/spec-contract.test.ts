@@ -30,11 +30,10 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { Ajv2020 } from 'ajv/dist/2020.js'
-import { createRequire } from 'node:module'
 
 // ajv-formats exports a CJS function via module.exports; use createRequire for
 // NodeNext-compatible interop without type errors.
-const _require = createRequire(import.meta.url)
+const _require = require
 const addFormats = _require('ajv-formats') as (
   ajv: InstanceType<typeof Ajv2020>
 ) => void

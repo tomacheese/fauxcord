@@ -5,7 +5,6 @@ import { mkdtemp, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Ajv2020 } from 'ajv/dist/2020.js'
-import { createRequire } from 'node:module'
 import type { Database } from './db'
 import {
   MANIFEST,
@@ -15,10 +14,9 @@ import {
 import { serveWithGateway } from './http-server'
 import { createContractFixture, createRealServer } from './test-helpers'
 
-const require = createRequire(import.meta.url)
 const addFormats = require('ajv-formats') as (ajv: Ajv2020) => void
 const spec = JSON.parse(
-  readFileSync(new URL('../spec/openapi.json', import.meta.url), 'utf8')
+  readFileSync(path.join(__dirname, '../spec/openapi.json'), 'utf8')
 ) as {
   paths: Record<
     string,

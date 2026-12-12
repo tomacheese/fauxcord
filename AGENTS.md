@@ -17,11 +17,12 @@ Exceptions:
 
 ## Tech Stack
 
-- **Runtime**: Node.js (version pinned in `.node-version`; CI reads it directly, `Dockerfile` hardcodes the same major version manually) + TypeScript (`target: ES2024`, `moduleResolution: bundler`, `strict`, `skipLibCheck: false`)
+- **Runtime**: Node.js (version pinned in `.node-version`; CI reads it directly, `Dockerfile` hardcodes the same major version manually) + TypeScript (`target: ES2024`, `module`/`moduleResolution: NodeNext`, `strict`, `skipLibCheck: false`); the output is CommonJS because `package.json` has no `"type": "module"`, so `.ts` files are CommonJS and extensionless relative imports are valid
 - **HTTP framework**: Hono, served via `@hono/node-server`
 - **Gateway**: `ws` (`WebSocketServer`), handled by `@hono/node-server`'s `upgradeWebSocket`
 - **DB**: SQLite via `better-sqlite3` (WAL mode, `foreign_keys = ON`)
-- **Types**: `discord-api-types` (v10 types only, no runtime use)
+- **Types**: `discord-api-types` (v10; mostly types, but the `GatewayIntentBits` enum is used at runtime, so it stays in `dependencies`)
+- **Build**: `tsc -p tsconfig.build.json` emits `dist/` (src only); production runs the compiled output with `node`
 - **Test**: Vitest (`globals: false` — import `describe`/`it`/`expect` explicitly)
 - **Lint/format**: ESLint (`@book000/eslint-config`) + Prettier
 - **Package manager**: pnpm (version pinned in `package.json` `packageManager`)
@@ -30,7 +31,8 @@ Exceptions:
 
 ```bash
 pnpm dev              # Dev server (tsx watch, hot reload)
-pnpm start            # tsx src/index.ts (production entry)
+pnpm build            # tsc -p tsconfig.build.json → dist/
+pnpm start            # node dist/index.js (built output; run pnpm build first)
 pnpm test             # Run all tests (vitest run)
 pnpm test:watch       # Watch mode
 pnpm test:coverage    # With v8 coverage
@@ -46,7 +48,7 @@ pnpm fuzz:short       # Short seeded model-based API exploration (see docs/model
 
 ```
 src/
-├── index.ts          # Production entry: loadConfig → initializeDatabase → buildApp → serve, SEED_FILE loading, graceful Gateway shutdown
+├── index.ts          # Production entry (compiled to dist/index.js): loadConfig → initializeDatabase → buildApp → serve, SEED_FILE loading, graceful Gateway shutdown
 ├── app.ts            # buildApp(db, config): assembles middleware + routes + Gateway WS. Shared by index.ts and tests
 ├── config.ts         # loadConfig() — environment variables (see table below)
 ├── db.ts             # SQLite init (WAL, foreign keys) and table definitions
@@ -77,6 +79,9 @@ docs/       # getting-started, test-api, libraries
 
 - **jsdoc on every function and interface.**
 - **Error messages in English** (e.g. `"Unknown Channel"`).
+- **Relative imports must NOT carry a `.js` extension** (repo-wide rule), e.g. `import './db'`. The package is CommonJS, so extensionless imports work under NodeNext and in plain `node dist/index.js`.
+- **Do not set `"type": "module"`** and do not rely on bundler resolution with ESM output, because plain node ESM cannot run extensionless relative imports.
+- **`import.meta` and top-level `await` are unavailable in CJS**: use `__dirname`, `require.main === module`, and async functions instead.
 - **`any` is forbidden** (ESLint) and **never change `skipLibCheck: false`**.
 - Unicorn rules apply: use `.toReversed()` not `.reverse()`, `Number.parseInt` not `parseInt`.
 - Prettier: no semicolons, single quotes, `trailingComma: es5`, `printWidth: 80`.
@@ -160,6 +165,7 @@ Notes:
 
 ## Gotchas
 
+- **Docker image** runs the compiled `dist/` with `node dist/index.js` (no tsx/sources). `src/model-based-*.ts`, tests, and `src/test-helpers.ts` are excluded from the build.
 - **Route groups must stay inside the `routePrefix` loop** so `/api/v10/...`, `/api/...`, and bare paths all resolve (includes Webhooks).
 - **Webhook execution `wait`**: both `"true"` and `"1"` are truthy (discord.py sends `?wait=1`).
 - **Pins**: `GET /channels/:id/messages/pins` (new API) returns `{"items":[...],"has_more":false}`; `GET /channels/:id/pins` (old API) returns a flat array.

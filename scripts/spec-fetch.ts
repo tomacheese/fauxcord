@@ -36,4 +36,4 @@ async function fetchSpec(outputPath: string): Promise<void> {
 const outputPath = process.argv.at(2) ?? 'spec/openapi.upstream.json'
 const resolvedPath = path.resolve(process.cwd(), outputPath)
 
-await fetchSpec(resolvedPath)
+void fetchSpec(resolvedPath)

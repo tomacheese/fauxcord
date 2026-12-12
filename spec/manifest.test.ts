@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { MANIFEST } from './manifest'
 import * as manifestModule from './manifest'
@@ -14,7 +15,7 @@ interface OpenApiDocument {
 }
 
 const spec = JSON.parse(
-  readFileSync(new URL('./openapi.json', import.meta.url), 'utf8')
+  readFileSync(path.join(__dirname, 'openapi.json'), 'utf8')
 ) as OpenApiDocument
 
 const operationKey = (method: string, specPath: string): string =>

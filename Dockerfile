@@ -10,20 +10,22 @@ RUN apk add --no-cache python3 make g++
 
 WORKDIR /app
 
-# Install a pinned pnpm to stay compatible with the lockfile (installed via npm because Node 25+ no longer bundles corepack)
-RUN npm install -g pnpm@11.2.2
+# Install the pnpm version pinned by "packageManager" in package.json so the image cannot drift from it (installed via npm because Node 25+ no longer bundles corepack; a trailing "+sha..." hash is stripped)
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
+# hadolint ignore=DL3016
+RUN npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")"
 
 # Install dependencies (build scripts are allow-listed)
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 RUN pnpm install --frozen-lockfile
 
-# Copy the sources (no compile step: tsx runs the TypeScript directly)
-COPY tsconfig.json ./
+# Compile the TypeScript sources into dist/ (the dev compose service targets this stage and still runs the sources with tsx)
+COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
+RUN pnpm run build
 
 # ===== Stage 2: prod-deps =====
 # Stage that prunes devDependencies, leaving production dependencies only
-# (the built better-sqlite3 binary and tsx are dependencies, so they are kept)
+# (the built better-sqlite3 binary is a dependency, so it is kept)
 FROM builder AS prod-deps
 RUN pnpm prune --prod
 
@@ -41,10 +43,9 @@ RUN addgroup -S -g 1001 nodejs && adduser -S discord-mock -u 1001 -G nodejs
 # Create the data directory and make it writable by the non-root user
 RUN mkdir -p /data/uploads && chown -R discord-mock:nodejs /data
 
-# Copy production dependencies, sources, and tsconfig
+# Copy production dependencies and the compiled output (package.json is kept for runtime metadata); no TypeScript sources or tsconfig
 COPY --from=prod-deps --chown=discord-mock:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=discord-mock:nodejs /app/src ./src
-COPY --from=builder --chown=discord-mock:nodejs /app/tsconfig.json ./tsconfig.json
+COPY --from=builder --chown=discord-mock:nodejs /app/dist ./dist
 COPY --from=builder --chown=discord-mock:nodejs /app/package.json ./package.json
 
 USER 1001:1001
@@ -57,5 +58,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
   CMD ["wget", "-qO-", "http://127.0.0.1:3000/_mock/health"]
 
-# Run the TypeScript sources directly with tsx
-CMD ["node_modules/.bin/tsx", "src/index.ts"]
+# Run the compiled output with node (exec form: node is PID 1 and receives signals directly)
+CMD ["node", "dist/index.js"]

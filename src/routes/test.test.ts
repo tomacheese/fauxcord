@@ -10,6 +10,7 @@ import {
   seedWebhook,
 } from '../test-helpers'
 import { createTestUser } from '../services/test-control'
+import { createCommand } from '../services/application-commands'
 import { createPoll } from '../services/polls'
 import type { Database } from '../db'
 
@@ -398,7 +399,6 @@ describe('Test Control API', () => {
           ],
         }),
       })
-      const { createCommand } = await import('../services/application-commands')
       createCommand(db, '555555555555555555', '666666666666666666', {
         name: 'ping',
         description: 'x',

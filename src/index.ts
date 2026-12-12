@@ -9,7 +9,7 @@ import { initializeDatabase } from './db'
 import { buildApp } from './app'
 import { sendReconnect } from './gateway/server'
 import { serveWithGateway } from './http-server'
-import { readFile } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import { setupTestEnvironment } from './services/test-control'
 
 const config = loadConfig()
@@ -21,7 +21,7 @@ const { app, wss, sessionManager } = buildApp(db, config)
 // Load SEED_FILE
 if (config.seedFile) {
   try {
-    const seedData = JSON.parse(await readFile(config.seedFile, 'utf8')) as {
+    const seedData = JSON.parse(readFileSync(config.seedFile, 'utf8')) as {
       bots: {
         token: string
         user?: { id?: string; username?: string }
