@@ -2,14 +2,14 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
 import {
   seedApplicationOwner,
   seedGuild,
   seedSecondUser,
   seedBot,
-} from '../test-helpers.js'
+} from '../test-helpers'
 import {
   consumeEntitlement,
   createApplicationEmoji,
@@ -27,7 +27,7 @@ import {
   saveApplicationAttachment,
   updateApplication,
   updateApplicationEmoji,
-} from './applications.js'
+} from './applications'
 
 describe('applications service', () => {
   let db: Database

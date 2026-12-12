@@ -5,11 +5,11 @@
  * operations live in `guild-roles.ts` and `guild-members.ts`.
  */
 
-import type { Database } from '../db.js'
-import { getGuildRoles, type RoleObject } from './guild-roles.js'
-import { getGuildChannels } from './channels.js'
-import { getGuildMembers } from './guild-members.js'
-import { toDiscordTimestamp } from '../timestamp.js'
+import type { Database } from '../db'
+import { getGuildRoles, type RoleObject } from './guild-roles'
+import { getGuildChannels } from './channels'
+import { getGuildMembers } from './guild-members'
+import { toDiscordTimestamp } from '../timestamp'
 // Used for compile-time type drift detection.
 import type { GatewayGuildCreateDispatchData } from 'discord-api-types/v10'
 

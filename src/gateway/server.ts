@@ -9,14 +9,14 @@ import { GatewayIntentBits } from 'discord-api-types/v10'
 // Used for compile-time type drift detection.
 import type { GatewayReadyDispatchData } from 'discord-api-types/v10'
 import type { WSContext, WSEvents } from 'hono/ws'
-import type { Database } from '../db.js'
-import { buildGuildCreatePayload } from '../services/guilds.js'
-import { SessionManager, type Session } from './session.js'
-import { GatewayOp, GatewayCloseCode } from './opcodes.js'
-import { encodePayload, decodePayload } from './protocol.js'
-import type { IdentifyData, ResumeData } from './protocol.js'
-import { sendDispatch } from './dispatch.js'
-import { hasIntent } from './intents.js'
+import type { Database } from '../db'
+import { buildGuildCreatePayload } from '../services/guilds'
+import { SessionManager, type Session } from './session'
+import { GatewayOp, GatewayCloseCode } from './opcodes'
+import { encodePayload, decodePayload } from './protocol'
+import type { IdentifyData, ResumeData } from './protocol'
+import { sendDispatch } from './dispatch'
+import { hasIntent } from './intents'
 
 /** Heartbeat interval (ms) announced in HELLO; matches real Discord's default. */
 const HEARTBEAT_INTERVAL_MS = 41_250

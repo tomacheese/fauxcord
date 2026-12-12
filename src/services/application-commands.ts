@@ -5,12 +5,12 @@
  * guild-scoped slash commands, plus per-guild command permission overrides.
  */
 
-import type { Database } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
+import type { Database } from '../db'
+import { generateSnowflake } from '../snowflake'
 import type {
   ApplicationCommandCreatePayload,
   ApplicationCommandOption,
-} from '../validators/application-command.js'
+} from '../validators/application-command'
 
 /** Command object for API responses */
 export interface ApplicationCommandObject {

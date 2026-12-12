@@ -4,13 +4,13 @@
  * Starts the Hono app and provides a mock server for Discord REST API v10.
  */
 
-import { loadConfig } from './config.js'
-import { initializeDatabase } from './db.js'
-import { buildApp } from './app.js'
-import { sendReconnect } from './gateway/server.js'
-import { serveWithGateway } from './http-server.js'
-import { readFile } from 'node:fs/promises'
-import { setupTestEnvironment } from './services/test-control.js'
+import { loadConfig } from './config'
+import { initializeDatabase } from './db'
+import { buildApp } from './app'
+import { sendReconnect } from './gateway/server'
+import { serveWithGateway } from './http-server'
+import { readFileSync } from 'node:fs'
+import { setupTestEnvironment } from './services/test-control'
 
 const config = loadConfig()
 
@@ -21,7 +21,7 @@ const { app, wss, sessionManager } = buildApp(db, config)
 // Load SEED_FILE
 if (config.seedFile) {
   try {
-    const seedData = JSON.parse(await readFile(config.seedFile, 'utf8')) as {
+    const seedData = JSON.parse(readFileSync(config.seedFile, 'utf8')) as {
       bots: {
         token: string
         user?: { id?: string; username?: string }

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define -- Transactional mutators delegate to grouped resource lookup functions. */
-import type { Database } from '../db.js'
-import { runInTransaction } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
+import type { Database } from '../db'
+import { runInTransaction } from '../db'
+import { generateSnowflake } from '../snowflake'
 
 type JsonObject = Record<string, unknown>
 

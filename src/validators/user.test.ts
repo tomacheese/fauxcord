@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateCurrentUserUpdate, CURRENT_USER_LIMITS } from './user.js'
+import { validateCurrentUserUpdate, CURRENT_USER_LIMITS } from './user'
 
 describe('validateCurrentUserUpdate', () => {
   it('accepts an empty (no-op) update', () => {

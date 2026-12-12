@@ -6,8 +6,8 @@ import {
   seedBot,
   seedGuild,
   seedChannel,
-} from '../test-helpers.js'
-import { GatewayOp } from './opcodes.js'
+} from '../test-helpers'
+import { GatewayOp } from './opcodes'
 
 describe('MESSAGE_CREATE dispatch (integration)', () => {
   let close: (() => Promise<void>) | undefined

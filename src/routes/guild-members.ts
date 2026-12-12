@@ -5,10 +5,10 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
-import { getGuild } from '../services/guilds.js'
-import { getRole } from '../services/guild-roles.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
+import { getGuild } from '../services/guilds'
+import { getRole } from '../services/guild-roles'
 import {
   getGuildMember,
   getGuildMembers,
@@ -16,17 +16,17 @@ import {
   removeGuildMember,
   addMemberRole,
   removeMemberRole,
-} from '../services/guild-members.js'
+} from '../services/guild-members'
 import {
   validateGuildMemberUpdate,
   type GuildMemberUpdatePayload,
-} from '../validators/guild.js'
+} from '../validators/guild'
 import {
   requireEntity,
   parseLimitQuery,
   parseJsonBody,
-} from '../lib/route-helpers.js'
-import type { AppEnv } from '../middleware/auth.js'
+} from '../lib/route-helpers'
+import type { AppEnv } from '../middleware/auth'
 
 /**
  * Creates the guild members API routes.

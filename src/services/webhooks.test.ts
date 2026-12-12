@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildGithubEmbed } from './webhooks.js'
+import { buildGithubEmbed } from './webhooks'
 
 describe('buildGithubEmbed', () => {
   it('builds a push-event embed from head_commit', () => {

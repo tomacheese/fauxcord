@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import { seedApplicationOwner, seedSkuSubscription } from '../test-helpers.js'
+import { initializeDatabase } from '../db'
+import { seedApplicationOwner, seedSkuSubscription } from '../test-helpers'
 import {
   getCatalogSticker,
   listStickerPacks,
   listVoiceRegions,
-} from './catalog.js'
+} from './catalog'
 
 describe('voice region catalog', () => {
   it('returns stable Discord response objects without sharing mutable instances', () => {

@@ -5,19 +5,19 @@
  */
 
 import { randomBytes } from 'node:crypto'
-import type { Database } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
-import { gatewayBus } from '../gateway/bus.js'
-import { buildGuildCreatePayload } from './guilds.js'
-import { getGuildMember } from './guild-members.js'
-import { getChannel } from './channels.js'
+import type { Database } from '../db'
+import { generateSnowflake } from '../snowflake'
+import { gatewayBus } from '../gateway/bus'
+import { buildGuildCreatePayload } from './guilds'
+import { getGuildMember } from './guild-members'
+import { getChannel } from './channels'
 import {
   createMessage,
   getGuildIdForChannel,
   type MessageObject,
-} from './messages.js'
-import { createInteraction } from './interactions.js'
-import type { InteractionObject } from './interactions.js'
+} from './messages'
+import { createInteraction } from './interactions'
+import type { InteractionObject } from './interactions'
 
 /** Test setup request type */
 export interface SetupRequest {

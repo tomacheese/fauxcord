@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
 import {
   createTestInteraction,
   deleteTestSetup,
   resetTestData,
-} from './test-control.js'
-import { createCommand } from './application-commands.js'
+} from './test-control'
+import { createCommand } from './application-commands'
 
 describe('createTestInteraction', () => {
   let db: Database

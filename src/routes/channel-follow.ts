@@ -9,13 +9,13 @@
 
 import { Hono } from 'hono'
 import { randomBytes } from 'node:crypto'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
-import { generateSnowflake } from '../snowflake.js'
-import { getChannel } from '../services/channels.js'
-import { createWebhook } from '../services/webhooks.js'
-import { requiredError } from '../validators/common.js'
-import { parseJsonBody } from '../lib/route-helpers.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
+import { generateSnowflake } from '../snowflake'
+import { getChannel } from '../services/channels'
+import { createWebhook } from '../services/webhooks'
+import { requiredError } from '../validators/common'
+import { parseJsonBody } from '../lib/route-helpers'
 
 /**
  * Creates the channel follow API routes.

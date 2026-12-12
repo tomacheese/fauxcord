@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
-import { initializeDatabase, closeDatabase, runInTransaction } from './db.js'
-import * as testHelpers from './test-helpers.js'
+import { initializeDatabase, closeDatabase, runInTransaction } from './db'
+import * as testHelpers from './test-helpers'
 import BetterSqlite3 from 'better-sqlite3'
 import type Database from 'better-sqlite3'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'

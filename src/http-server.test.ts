@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { createConnection } from 'node:net'
-import { createTestGatewayServer } from './test-helpers.js'
+import { createTestGatewayServer } from './test-helpers'
 
 describe('serveWithGateway', () => {
   let close: (() => Promise<void>) | undefined

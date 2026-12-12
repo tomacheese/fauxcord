@@ -43,7 +43,7 @@ RUN addgroup -S -g 1001 nodejs && adduser -S discord-mock -u 1001 -G nodejs
 # Create the data directory and make it writable by the non-root user
 RUN mkdir -p /data/uploads && chown -R discord-mock:nodejs /data
 
-# Copy production dependencies and the compiled output (package.json is needed for "type": "module"); no TypeScript sources or tsconfig
+# Copy production dependencies and the compiled output (package.json is kept for runtime metadata); no TypeScript sources or tsconfig
 COPY --from=prod-deps --chown=discord-mock:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=discord-mock:nodejs /app/dist ./dist
 COPY --from=builder --chown=discord-mock:nodejs /app/package.json ./package.json

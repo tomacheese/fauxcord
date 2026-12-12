@@ -8,9 +8,9 @@ import {
   getAttachment,
   guessContentType,
   resolveAttachmentPath,
-} from './attachments.js'
-import { initializeDatabase, closeDatabase } from '../db.js'
-import type { Database } from '../db.js'
+} from './attachments'
+import { initializeDatabase, closeDatabase } from '../db'
+import type { Database } from '../db'
 
 const BASE_URL = 'http://localhost:3000'
 

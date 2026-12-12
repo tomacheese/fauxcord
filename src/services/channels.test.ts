@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { initializeDatabase, closeDatabase } from '../db.js'
+import { initializeDatabase, closeDatabase } from '../db'
 import {
   seedBot,
   seedGuild,
   seedChannel,
   seedVoiceChannel,
   seedGroupDmChannel,
-} from '../test-helpers.js'
+} from '../test-helpers'
 import {
   createGuildChannel,
   getChannel,
@@ -21,9 +21,9 @@ import {
   getChannelRecipientUsers,
   getOrCreateDmChannel,
   createGroupDmChannel,
-} from './channels.js'
-import { createTestUser } from './test-control.js'
-import type { Database } from '../db.js'
+} from './channels'
+import { createTestUser } from './test-control'
+import type { Database } from '../db'
 
 describe('createGuildChannel', () => {
   let db: Database

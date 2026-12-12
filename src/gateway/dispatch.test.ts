@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
-import { SessionManager } from './session.js'
-import { sendDispatch, broadcastToBot, broadcastToAll } from './dispatch.js'
+import { SessionManager } from './session'
+import { sendDispatch, broadcastToBot, broadcastToAll } from './dispatch'
 import { GatewayIntentBits } from 'discord-api-types/v10'
 
 function fakeWs() {

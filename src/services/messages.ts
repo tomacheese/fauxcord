@@ -5,17 +5,17 @@
  * reused by the message-list, single-message, and pin-list queries.
  */
 
-import type { Database } from '../db.js'
-import { snowflakeToTimestamp } from '../snowflake.js'
-import { toDiscordTimestamp } from '../timestamp.js'
-import { gatewayBus } from '../gateway/bus.js'
-import { getGuildMember } from './guild-members.js'
+import type { Database } from '../db'
+import { snowflakeToTimestamp } from '../snowflake'
+import { toDiscordTimestamp } from '../timestamp'
+import { gatewayBus } from '../gateway/bus'
+import { getGuildMember } from './guild-members'
 import {
   createPoll,
   getPollForMessage,
   type PollCreateParams,
   type PollObject,
-} from './polls.js'
+} from './polls'
 // Used for compile-time type drift detection.
 // When Renovate bumps discord-api-types, `pnpm lint:tsc` will fail if the
 // safe-field subset of MessageResponse is renamed or retyped upstream.

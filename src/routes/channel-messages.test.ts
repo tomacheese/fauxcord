@@ -3,18 +3,18 @@ import { Hono } from 'hono'
 import { mkdtemp, rm, readFile, symlink, readdir } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { gatewayBus } from '../gateway/bus.js'
-import { createChannelMessageRoutes } from './channel-messages.js'
-import { initializeDatabase, closeDatabase } from '../db.js'
+import { gatewayBus } from '../gateway/bus'
+import { createChannelMessageRoutes } from './channel-messages'
+import { initializeDatabase, closeDatabase } from '../db'
 import {
   seedBot,
   seedGuild,
   seedChannel,
   seedMessage,
   seedAnnouncementChannel,
-} from '../test-helpers.js'
-import type { Database } from '../db.js'
-import type { AppEnv } from '../middleware/auth.js'
+} from '../test-helpers'
+import type { Database } from '../db'
+import type { AppEnv } from '../middleware/auth'
 
 const BASE_URL = 'http://localhost:3000'
 

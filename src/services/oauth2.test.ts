@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
-import { seedBearerCredential } from '../test-helpers.js'
-import { getOpenIdUserInfo, getPublicKeys } from './oauth2.js'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
+import { seedBearerCredential } from '../test-helpers'
+import { getOpenIdUserInfo, getPublicKeys } from './oauth2'
 
 describe('OAuth2 discovery and OpenID service', () => {
   let db: Database

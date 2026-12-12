@@ -7,7 +7,7 @@ Fauxcord is a **mock server** for the Discord REST API v10 and Gateway
 It is a testing tool, not a production-facing service. Keep this in mind when
 reviewing: many "hardening" concerns do not apply (see "Do not flag" below).
 
-Stack: TypeScript (ESM, `module`/`moduleResolution: NodeNext`), Hono + `@hono/node-server`,
+Stack: TypeScript (CommonJS output, `module`/`moduleResolution: NodeNext`, no `"type": "module"`), Hono + `@hono/node-server`,
 `ws` for the Gateway, `better-sqlite3` (synchronous SQLite), Vitest.
 
 ## Coding conventions (enforced — flag violations)
@@ -17,7 +17,7 @@ Stack: TypeScript (ESM, `module`/`moduleResolution: NodeNext`), Hono + `@hono/no
 - Do not weaken TypeScript strictness — never change `skipLibCheck: false` in `tsconfig.json`.
 - Use `Number.parseInt`/`Number.parseFloat` (not the globals) and `.toReversed()` (not `.reverse()`); the `unicorn` ESLint rules enforce this.
 - Formatting follows Prettier: no semicolons, single quotes, `trailingComma: es5`, 80-column width. Do not request stylistic changes Prettier already handles.
-- ESM only: relative imports use explicit `.js` extensions (NodeNext; `pnpm lint:tsc` rejects extensionless ones), so do not flag `.js` specifiers that point at `.ts` sources. Flag `require()` / CommonJS added to `src/` (the sole intentional exception is `createRequire` for `ajv-formats` in `src/spec-contract.test.ts`).
+- CommonJS: relative imports have no `.js` extension (CommonJS output under NodeNext). Flag any `.js` suffix added to a relative import specifier, any `"type": "module"`, `import.meta`, or top-level `await` added to `src/`.
 
 ## Review focus (project-specific)
 

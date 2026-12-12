@@ -7,10 +7,10 @@
 import { Hono } from 'hono'
 import { mkdir, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
-import { generateSnowflake } from '../snowflake.js'
-import { getChannel } from '../services/channels.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
+import { generateSnowflake } from '../snowflake'
+import { getChannel } from '../services/channels'
 import {
   getMessage,
   getMessages,
@@ -19,21 +19,21 @@ import {
   deleteMessage,
   isTooOldForBulkDelete,
   MESSAGE_FLAGS,
-} from '../services/messages.js'
+} from '../services/messages'
 import {
   validateMessageCreate,
   isEmptyMessage,
   validatePollCreate,
   type MessageCreatePayload,
   type PollCreatePayloadField,
-} from '../validators/message.js'
-import type { PollCreateParams } from '../services/polls.js'
-import type { AppEnv, BotRecord } from '../middleware/auth.js'
+} from '../validators/message'
+import type { PollCreateParams } from '../services/polls'
+import type { AppEnv, BotRecord } from '../middleware/auth'
 import {
   requireEntity,
   parseLimitQuery,
   parseJsonBody,
-} from '../lib/route-helpers.js'
+} from '../lib/route-helpers'
 
 /**
  * Maps a validated poll create payload to the service's poll parameters.

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { GatewayIntentBits } from 'discord-api-types/v10'
-import { SessionManager } from './session.js'
-import { gatewayBus } from './bus.js'
-import { registerGatewaySubscriptions } from './subscribe.js'
+import { SessionManager } from './session'
+import { gatewayBus } from './bus'
+import { registerGatewaySubscriptions } from './subscribe'
 
 describe('registerGatewaySubscriptions', () => {
   it('broadcasts message.create to all connected sessions', () => {

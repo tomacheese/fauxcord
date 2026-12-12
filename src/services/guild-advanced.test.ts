@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { closeDatabase, initializeDatabase } from '../db.js'
+import { closeDatabase, initializeDatabase } from '../db'
 import {
   createAutoModerationRule,
   createGuildScheduledEvent,
@@ -11,14 +11,14 @@ import {
   getGuildSoundboardSound,
   getGuildTemplate,
   updateAutoModerationRule,
-} from './guild-advanced.js'
+} from './guild-advanced'
 import {
   seedBot,
   seedGuild,
   seedMember,
   seedVoiceChannel,
-} from '../test-helpers.js'
-import type { Database } from '../db.js'
+} from '../test-helpers'
+import type { Database } from '../db'
 
 describe('guild advanced service', () => {
   let db: Database

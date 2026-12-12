@@ -5,8 +5,8 @@
  * name pattern, type restrictions, and recursive option validation.
  */
 
-import type { FieldError, ValidationErrors } from './common.js'
-import { maxLengthError, requiredError, typeError } from './common.js'
+import type { FieldError, ValidationErrors } from './common'
+import { maxLengthError, requiredError, typeError } from './common'
 
 /** A single choice offered for a STRING/INTEGER/NUMBER option */
 export interface ApplicationCommandOptionChoice {

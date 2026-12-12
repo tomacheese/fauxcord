@@ -7,11 +7,11 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
-import { requireEntity, parseJsonBody } from '../lib/route-helpers.js'
-import { getChannel, setVoiceStatus } from '../services/channels.js'
-import { validateVoiceStatus } from '../validators/channel.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
+import { requireEntity, parseJsonBody } from '../lib/route-helpers'
+import { getChannel, setVoiceStatus } from '../services/channels'
+import { validateVoiceStatus } from '../validators/channel'
 
 /**
  * Creates the channel voice status API routes.

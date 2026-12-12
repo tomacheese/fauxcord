@@ -4,7 +4,7 @@ import {
   isEmptyMessage,
   validatePollCreate,
   MESSAGE_LIMITS,
-} from './message.js'
+} from './message'
 
 describe('validateMessageCreate', () => {
   it('accepts a normal message with no errors', () => {

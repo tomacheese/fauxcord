@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
+import { initializeDatabase } from '../db'
 import {
   seedApplicationOwner,
   seedBot,
   seedChannel,
   seedGuild,
-} from '../test-helpers.js'
-import { createLobby, getLobby } from './lobbies.js'
+} from '../test-helpers'
+import { createLobby, getLobby } from './lobbies'
 
 describe('lobby service', () => {
   it('creates an owner member and persists a linked channel', () => {

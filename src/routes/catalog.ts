@@ -1,12 +1,12 @@
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db.js'
-import { discordError } from '../errors.js'
-import type { AppEnv } from '../middleware/auth.js'
+import type { Database } from '../db'
+import { discordError } from '../errors'
+import type { AppEnv } from '../middleware/auth'
 import {
   getCatalogSticker,
   listStickerPacks,
   listVoiceRegions,
-} from '../services/catalog.js'
+} from '../services/catalog'
 
 const SUBSCRIPTION_OAUTH2_SCOPES = new Set([
   'activities.invites.write',

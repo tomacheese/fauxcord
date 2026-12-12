@@ -1,13 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createPoll, getPollForMessage, injectPollVote } from './polls.js'
-import { initializeDatabase, type Database } from '../db.js'
-import {
-  seedBot,
-  seedGuild,
-  seedChannel,
-  seedMessage,
-} from '../test-helpers.js'
-import { createTestUser } from './test-control.js'
+import { createPoll, getPollForMessage, injectPollVote } from './polls'
+import { initializeDatabase, type Database } from '../db'
+import { seedBot, seedGuild, seedChannel, seedMessage } from '../test-helpers'
+import { createTestUser } from './test-control'
 
 let db: Database
 const botUserId = '111111111111111111'

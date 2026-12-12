@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateThreadCreate, THREAD_LIMITS } from './thread.js'
+import { validateThreadCreate, THREAD_LIMITS } from './thread'
 
 describe('validateThreadCreate', () => {
   it('accepts a valid name', () => {

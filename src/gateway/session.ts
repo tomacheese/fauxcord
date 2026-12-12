@@ -1,6 +1,6 @@
 import type { WebSocket } from 'ws'
 import { randomUUID } from 'node:crypto'
-import type { GatewayPayload } from './protocol.js'
+import type { GatewayPayload } from './protocol'
 
 /** Maximum number of events retained in the replay buffer */
 const REPLAY_BUFFER_SIZE = 100

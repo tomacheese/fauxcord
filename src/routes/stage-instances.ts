@@ -1,13 +1,13 @@
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
-import type { AppEnv } from '../middleware/auth.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
+import type { AppEnv } from '../middleware/auth'
 import {
   createStageInstance,
   deleteStageInstance,
   getStageInstance,
   updateStageInstance,
-} from '../services/stage-instances.js'
+} from '../services/stage-instances'
 
 const SNOWFLAKE = /^(0|[1-9][0-9]*)$/
 const bad = () =>

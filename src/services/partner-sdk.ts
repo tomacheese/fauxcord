@@ -1,5 +1,5 @@
-import type { Database } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
+import type { Database } from '../db'
+import { generateSnowflake } from '../snowflake'
 
 export interface ProvisionalToken {
   token_type: string

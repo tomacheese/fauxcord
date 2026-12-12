@@ -6,12 +6,12 @@
  * targets, and handles the callback (initial response) endpoint.
  */
 
-import type { Database } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
-import { gatewayBus } from '../gateway/bus.js'
-import { getGuildMember } from './guild-members.js'
-import { getUser } from './users.js'
-import { createMessage, type MessageObject } from './messages.js'
+import type { Database } from '../db'
+import { generateSnowflake } from '../snowflake'
+import { gatewayBus } from '../gateway/bus'
+import { getGuildMember } from './guild-members'
+import { getUser } from './users'
+import { createMessage, type MessageObject } from './messages'
 
 /** Interaction object for API responses and Gateway dispatch */
 export interface InteractionObject {

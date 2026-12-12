@@ -17,7 +17,7 @@ Exceptions:
 
 ## Tech Stack
 
-- **Runtime**: Node.js (version pinned in `.node-version`; CI reads it directly, `Dockerfile` hardcodes the same major version manually) + TypeScript (`target: ES2024`, `module`/`moduleResolution: NodeNext`, `strict`, `skipLibCheck: false`)
+- **Runtime**: Node.js (version pinned in `.node-version`; CI reads it directly, `Dockerfile` hardcodes the same major version manually) + TypeScript (`target: ES2024`, `module`/`moduleResolution: NodeNext`, `strict`, `skipLibCheck: false`); the output is CommonJS because `package.json` has no `"type": "module"`, so `.ts` files are CommonJS and extensionless relative imports are valid
 - **HTTP framework**: Hono, served via `@hono/node-server`
 - **Gateway**: `ws` (`WebSocketServer`), handled by `@hono/node-server`'s `upgradeWebSocket`
 - **DB**: SQLite via `better-sqlite3` (WAL mode, `foreign_keys = ON`)
@@ -79,7 +79,9 @@ docs/       # getting-started, test-api, libraries
 
 - **jsdoc on every function and interface.**
 - **Error messages in English** (e.g. `"Unknown Channel"`).
-- **Relative imports use explicit `.js` extensions** (NodeNext), e.g. `./db.js`; `pnpm lint:tsc` fails on extensionless ones.
+- **Relative imports must NOT carry a `.js` extension** (repo-wide rule), e.g. `import './db'`. The package is CommonJS, so extensionless imports work under NodeNext and in plain `node dist/index.js`.
+- **Do not set `"type": "module"`** and do not rely on bundler resolution with ESM output, because plain node ESM cannot run extensionless relative imports.
+- **`import.meta` and top-level `await` are unavailable in CJS**: use `__dirname`, `require.main === module`, and async functions instead.
 - **`any` is forbidden** (ESLint) and **never change `skipLibCheck: false`**.
 - Unicorn rules apply: use `.toReversed()` not `.reverse()`, `Number.parseInt` not `parseInt`.
 - Prettier: no semicolons, single quotes, `trailingComma: es5`, `printWidth: 80`.

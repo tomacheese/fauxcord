@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
-import { initializeDatabase } from '../db.js'
-import { createAuthMiddleware, type AppEnv } from '../middleware/auth.js'
+import { initializeDatabase } from '../db'
+import { createAuthMiddleware, type AppEnv } from '../middleware/auth'
 import {
   seedApplicationOwner,
   seedBot,
   seedChannel,
   seedGuild,
-} from '../test-helpers.js'
-import { createLobbyRoutes } from './lobbies.js'
+} from '../test-helpers'
+import { createLobbyRoutes } from './lobbies'
 
 describe('lobby routes', () => {
   let app: Hono<AppEnv>

@@ -47,7 +47,7 @@
  * lets contract tests validate against that exact branch rather than the ambiguous union.
  */
 
-import type { Database } from '../src/db.js'
+import type { Database } from '../src/db'
 
 /** Seeded test data available to manifest request builders. */
 export interface ContractFixture {

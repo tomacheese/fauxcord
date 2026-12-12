@@ -5,7 +5,7 @@ import {
   validateWebhookUpdate,
   isChannelWebhookLimitReached,
   WEBHOOK_LIMITS,
-} from './webhook.js'
+} from './webhook'
 
 describe('validateWebhookCreate', () => {
   it('accepts a valid name', () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { encodePayload, decodePayload } from './protocol.js'
-import { GatewayOp } from './opcodes.js'
+import { encodePayload, decodePayload } from './protocol'
+import { GatewayOp } from './opcodes'
 
 describe('encodePayload / decodePayload', () => {
   it('encodes a payload to JSON text', () => {

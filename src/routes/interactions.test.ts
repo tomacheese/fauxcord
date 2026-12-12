@@ -1,9 +1,9 @@
 import { Hono } from 'hono'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createInteractionRoutes } from './interactions.js'
-import { createInteraction } from '../services/interactions.js'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
+import { createInteractionRoutes } from './interactions'
+import { createInteraction } from '../services/interactions'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
 
 const BASE_URL = 'http://localhost:3000'
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseTargetUsersCsv } from './invite-target-users.js'
+import { parseTargetUsersCsv } from './invite-target-users'
 
 describe('parseTargetUsersCsv', () => {
   it('parses a valid CSV into a list of user IDs', () => {

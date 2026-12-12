@@ -4,9 +4,9 @@ import {
   seedApplicationOwner,
   seedBearerCredential,
   seedBot,
-} from '../test-helpers.js'
-import { createTestUser } from '../services/test-control.js'
-import type { Database } from '../db.js'
+} from '../test-helpers'
+import { createTestUser } from '../services/test-control'
+import type { Database } from '../db'
 
 describe('PATCH /users/@me', () => {
   let db: Database

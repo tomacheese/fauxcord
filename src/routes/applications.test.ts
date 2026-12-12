@@ -3,18 +3,18 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { Hono } from 'hono'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
-import { createAuthMiddleware, type AppEnv } from '../middleware/auth.js'
-import { createMockRoutes } from './mock.js'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
+import { createAuthMiddleware, type AppEnv } from '../middleware/auth'
+import { createMockRoutes } from './mock'
 import {
   createFullTestApp,
   seedApplicationOwner,
   seedBearerCredential,
   seedBot,
   seedSecondUser,
-} from '../test-helpers.js'
-import { createApplicationRoutes } from './applications.js'
+} from '../test-helpers'
+import { createApplicationRoutes } from './applications'
 
 describe('application routes', () => {
   let app: Hono<AppEnv>

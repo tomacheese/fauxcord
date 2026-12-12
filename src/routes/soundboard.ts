@@ -6,14 +6,14 @@
  */
 
 import { Hono } from 'hono'
-import type { AppEnv } from '../middleware/auth.js'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, validationError } from '../errors.js'
+import type { AppEnv } from '../middleware/auth'
+import type { Database } from '../db'
+import { DiscordErrorCode, validationError } from '../errors'
 import {
   getDefaultSoundboardSounds,
   recordSoundboardPlayback,
-} from '../services/soundboard.js'
-import { parseJsonBody } from '../lib/route-helpers.js'
+} from '../services/soundboard'
+import { parseJsonBody } from '../lib/route-helpers'
 
 const SNOWFLAKE_PATTERN = /^(0|[1-9][0-9]*)$/
 

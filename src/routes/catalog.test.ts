@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { Hono } from 'hono'
-import { initializeDatabase } from '../db.js'
+import { initializeDatabase } from '../db'
 import {
   seedApplicationOwner,
   seedBot,
   seedSkuSubscription,
-} from '../test-helpers.js'
-import { createCatalogRoutes } from './catalog.js'
+} from '../test-helpers'
+import { createCatalogRoutes } from './catalog'
 
 describe('catalog routes', () => {
   it('lists persisted sticker packs and voice regions', async () => {

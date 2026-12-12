@@ -1,12 +1,11 @@
 /* eslint-disable @typescript-eslint/no-use-before-define -- Scenario operations share a typed context and are grouped by resource behavior. */
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
-import { pathToFileURL } from 'node:url'
 import path from 'node:path'
 import WebSocket from 'ws'
 import { GatewayIntentBits } from 'discord-api-types/v10'
-import { createRealServer } from './test-helpers.js'
-import type { RealServerContext } from './test-helpers.js'
+import { createRealServer } from './test-helpers'
+import type { RealServerContext } from './test-helpers'
 
 const API_PREFIX = '/api/v10'
 const TOKEN = 'Bot model-explorer-local-only'
@@ -2778,10 +2777,8 @@ async function runCli(arguments_: string[]): Promise<number> {
   return 0
 }
 
-if (
-  process.argv[1] &&
-  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url
-) {
-  // eslint-disable-next-line unicorn/no-top-level-side-effects -- CLI entry point: setting the exit code is the module's purpose when run directly.
-  process.exitCode = await runCli(process.argv.slice(2))
+if (require.main === module) {
+  void runCli(process.argv.slice(2)).then((code) => {
+    process.exitCode = code
+  })
 }

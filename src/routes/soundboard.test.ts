@@ -1,15 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import { Hono } from 'hono'
-import { createSoundboardRoutes } from './soundboard.js'
+import { createSoundboardRoutes } from './soundboard'
 import {
   createFullTestApp,
   seedChannel,
   seedGuild,
   seedVoiceChannel,
-} from '../test-helpers.js'
-import { closeDatabase } from '../db.js'
-import type { AppEnv } from '../middleware/auth.js'
-import { countSoundboardPlaybacks } from '../services/soundboard.js'
+} from '../test-helpers'
+import { closeDatabase } from '../db'
+import type { AppEnv } from '../middleware/auth'
+import { countSoundboardPlaybacks } from '../services/soundboard'
 
 describe('Soundboard API', () => {
   describe('GET /soundboard-default-sounds', () => {

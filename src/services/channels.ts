@@ -4,12 +4,12 @@
  * Provides CRUD operations for channels.
  */
 
-import type { Database } from '../db.js'
+import type { Database } from '../db'
 // Used for compile-time type drift detection.
 import type { APIGuildTextChannel, APIOverwrite } from 'discord-api-types/v10'
 import type { ChannelType } from 'discord-api-types/v10'
-import { generateSnowflake } from '../snowflake.js'
-import { gatewayBus } from '../gateway/bus.js'
+import { generateSnowflake } from '../snowflake'
+import { gatewayBus } from '../gateway/bus'
 
 /**
  * Compile-time guard: ensures the safe-field subset of ChannelObject is

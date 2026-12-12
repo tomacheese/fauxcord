@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import WebSocket from 'ws'
-import { createTestGatewayServer } from './test-helpers.js'
+import { createTestGatewayServer } from './test-helpers'
 
 describe('createTestGatewayServer', () => {
   let close: (() => Promise<void>) | undefined

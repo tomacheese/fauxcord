@@ -5,7 +5,7 @@
  */
 
 import { Hono } from 'hono'
-import type { Database } from '../db.js'
+import type { Database } from '../db'
 import {
   setupTestEnvironment,
   deleteTestSetup,
@@ -14,10 +14,10 @@ import {
   createTestUser,
   injectTestMessage,
   createTestInteraction,
-} from '../services/test-control.js'
-import type { TestInteractionRequest } from '../services/test-control.js'
-import { getChannelWebhooks } from '../services/webhooks.js'
-import { injectPollVote } from '../services/polls.js'
+} from '../services/test-control'
+import type { TestInteractionRequest } from '../services/test-control'
+import { getChannelWebhooks } from '../services/webhooks'
+import { injectPollVote } from '../services/polls'
 
 /**
  * Creates the test control API routes.

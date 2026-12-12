@@ -25,9 +25,8 @@
 
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { ENUM_NOISE } from '../spec/enum-noise.js'
-import { MANIFEST } from '../spec/manifest.js'
+import { ENUM_NOISE } from '../spec/enum-noise'
+import { MANIFEST } from '../spec/manifest'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -573,7 +572,7 @@ export function runSpecDiff(
 // Only runs when this file is executed directly (`tsx scripts/spec-diff.ts`),
 // not when it is imported by tests.
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (require.main === module) {
   const oldArg = process.argv.at(2)
   const newArg = process.argv.at(3)
   const cwd = process.cwd()

@@ -5,24 +5,24 @@
  */
 
 import { Hono, type Context } from 'hono'
-import type { Database } from '../db.js'
-import { DiscordErrorCode, discordError, validationError } from '../errors.js'
+import type { Database } from '../db'
+import { DiscordErrorCode, discordError, validationError } from '../errors'
 import {
   getBotUser,
   getUser,
   getApplication,
   updateBotUser,
-} from '../services/users.js'
-import { getBotGuilds } from '../services/guilds.js'
+} from '../services/users'
+import { getBotGuilds } from '../services/guilds'
 import {
   getOrCreateDmChannel,
   createGroupDmChannel,
-} from '../services/channels.js'
-import { validateCurrentUserUpdate } from '../validators/user.js'
-import { requiredError } from '../validators/common.js'
-import { parseJsonBody } from '../lib/route-helpers.js'
-import type { AppEnv } from '../middleware/auth.js'
-import { listEntitlements } from '../services/applications.js'
+} from '../services/channels'
+import { validateCurrentUserUpdate } from '../validators/user'
+import { requiredError } from '../validators/common'
+import { parseJsonBody } from '../lib/route-helpers'
+import type { AppEnv } from '../middleware/auth'
+import { listEntitlements } from '../services/applications'
 
 const BROAD_OAUTH2_SCOPES = new Set([
   'activities.invites.write',

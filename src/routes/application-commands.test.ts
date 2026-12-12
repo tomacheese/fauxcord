@@ -1,10 +1,10 @@
 import { Hono } from 'hono'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createApplicationCommandRoutes } from './application-commands.js'
-import { initializeDatabase } from '../db.js'
-import type { Database } from '../db.js'
-import type { AppEnv } from '../middleware/auth.js'
-import { seedBot } from '../test-helpers.js'
+import { createApplicationCommandRoutes } from './application-commands'
+import { initializeDatabase } from '../db'
+import type { Database } from '../db'
+import type { AppEnv } from '../middleware/auth'
+import { seedBot } from '../test-helpers'
 
 describe('Application Commands routes (global)', () => {
   let db: Database

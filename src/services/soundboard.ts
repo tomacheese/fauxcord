@@ -11,8 +11,8 @@
 
 // Used for compile-time type drift detection.
 import type { RESTGetAPISoundboardDefaultSoundsResult } from 'discord-api-types/v10'
-import type { Database } from '../db.js'
-import { generateSnowflake } from '../snowflake.js'
+import type { Database } from '../db'
+import { generateSnowflake } from '../snowflake'
 
 /**
  * Returns the list of default soundboard sounds for GET /soundboard-default-sounds.

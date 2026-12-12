@@ -1,13 +1,13 @@
 import { Hono } from 'hono'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { createChannelFollowRoutes } from './channel-follow.js'
-import { initializeDatabase, type Database } from '../db.js'
+import { createChannelFollowRoutes } from './channel-follow'
+import { initializeDatabase, type Database } from '../db'
 import {
   seedBot,
   seedGuild,
   seedChannel,
   seedAnnouncementChannel,
-} from '../test-helpers.js'
+} from '../test-helpers'
 
 let db: Database
 let app: Hono

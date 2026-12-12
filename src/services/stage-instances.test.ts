@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { initializeDatabase } from '../db.js'
-import { seedBot, seedGuild, seedStageChannel } from '../test-helpers.js'
-import { createStageInstance, getStageInstance } from './stage-instances.js'
+import { initializeDatabase } from '../db'
+import { seedBot, seedGuild, seedStageChannel } from '../test-helpers'
+import { createStageInstance, getStageInstance } from './stage-instances'
 
 describe('stage instance service', () => {
   it('persists a stage instance against its stage channel', () => {

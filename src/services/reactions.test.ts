@@ -1,14 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { initializeDatabase, closeDatabase } from '../db.js'
-import type { Database } from '../db.js'
-import { addReaction, removeReaction } from './reactions.js'
-import { gatewayBus } from '../gateway/bus.js'
-import {
-  seedBot,
-  seedGuild,
-  seedChannel,
-  seedMessage,
-} from '../test-helpers.js'
+import { initializeDatabase, closeDatabase } from '../db'
+import type { Database } from '../db'
+import { addReaction, removeReaction } from './reactions'
+import { gatewayBus } from '../gateway/bus'
+import { seedBot, seedGuild, seedChannel, seedMessage } from '../test-helpers'
 
 describe('reactions service', () => {
   let db: Database
