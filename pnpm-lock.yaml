@@ -192,8 +192,8 @@ importers:
         specifier: 13.2.0
         version: 13.2.0
       discord-api-types:
-        specifier: 0.38.62
-        version: 0.38.62
+        specifier: 0.38.63
+        version: 0.38.63
       hono:
         specifier: 4.13.24
         version: 4.13.24
@@ -872,8 +872,8 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  discord-api-types@0.38.62:
-    resolution: {integrity: sha512-HaBNBR5/IexJZg4Cvehcvf4jJ1d/0eXkPz0B+qeDTDcgG8t3UAqzRq2Ve9FaJbSbGPHliAAYMEwakSOB0fM79Q==}
+  discord-api-types@0.38.63:
+    resolution: {integrity: sha512-pF6Qq+htBYCFqIxUWdekF1at2kVVGJ5d1d6n3QkIdLyElofFUOsAsgmfdgs+W7qT5MqnQyLzJRgptJ5i3jDwHg==}
 
   electron-to-chromium@1.5.506:
     resolution: {integrity: sha512-JhFskueBono6E/zOUXtRaCigBZ/jMcHXk5xhm3yIoQxTTSjmtff89uj8JbI7xUxRYuTJ5FhArUlfqF1MkD+wjw==}
@@ -2203,7 +2203,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  discord-api-types@0.38.62: {}
+  discord-api-types@0.38.63: {}
 
   electron-to-chromium@1.5.506: {}
 
