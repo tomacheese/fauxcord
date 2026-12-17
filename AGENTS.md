@@ -162,6 +162,7 @@ Notes:
 | `DISABLE_AUTH` | `false`                 | `true` accepts any token                       |
 | `LATENCY_MS`   | `0`                     | Artificial latency added to all responses      |
 | `SEED_FILE`    | _(none)_                | JSON (`{ "bots": [...] }`) loaded at startup — see `seed.example.json` |
+| `INTERACTION_TIMEOUT_MS` | `3000`   | Deadline for a bot's answer to an HTTP interaction (ms) |
 
 ## Gotchas
 
@@ -175,6 +176,7 @@ Notes:
 - **Docker healthcheck** uses `127.0.0.1` explicitly (busybox `wget` resolves `localhost` to IPv6 on Alpine).
 - **`@everyone` role**: auto-created at Guild creation with ID = Guild ID.
 - **Gateway auth** happens inside the IDENTIFY payload, not via HTTP headers.
+- **HTTP interactions**: once an application has an Interactions Endpoint URL (`interaction_endpoints` table, set via `/_test/applications/:id/interactions-endpoint`), `createInteraction` no longer emits Gateway `INTERACTION_CREATE`; `/_test/interactions` delivers the interaction signed over HTTP (`src/services/interaction-delivery.ts`) and waits for the answer. Real Discord never sends both.
 
 ## Spec Drift Tracking
 

@@ -56,6 +56,8 @@ export interface BuildAppConfig {
   disableAuth: boolean
   /** Artificial latency (ms) applied to all responses */
   latencyMs?: number
+  /** Deadline (ms) for HTTP interaction responses (default 3000) */
+  interactionTimeoutMs?: number
   /** Existing no-server WebSocket server when HTTP is bound before assembly. */
   wss?: WebSocketServer
 }
@@ -94,7 +96,10 @@ export function buildApp(
   app.route('/', createMockRoutes(db, config.uploadPath ?? '/data/uploads'))
 
   // Test control APIs require no authentication
-  app.route('/', createTestRoutes(db, config.baseUrl))
+  app.route(
+    '/',
+    createTestRoutes(db, config.baseUrl, config.interactionTimeoutMs)
+  )
 
   // OAuth2 is partially exempt from authentication (its endpoints validate
   // their own Bearer/client-credential auth internally), so it is mounted

@@ -6,6 +6,7 @@
 
 import type { Database } from '../db'
 import type { CurrentUserUpdatePayload } from '../validators/user'
+import { getInteractionEndpoint } from './interaction-endpoints'
 // Used for compile-time type drift detection.
 import type { APIUser } from 'discord-api-types/v10'
 
@@ -233,6 +234,7 @@ export function getApplication(
   if (!bot) return null
 
   const user = getUser(db, bot.user_id)
+  const endpoint = getInteractionEndpoint(db, bot.user_id)
   return user
     ? {
         id: bot.user_id,
@@ -249,11 +251,12 @@ export function getApplication(
         summary: '',
         type: null,
         verify_key:
+          endpoint?.publicKey ??
           '0000000000000000000000000000000000000000000000000000000000000000',
         flags: 0,
         flags_new: '0',
         redirect_uris: [],
-        interactions_endpoint_url: null,
+        interactions_endpoint_url: endpoint?.url ?? null,
         role_connections_verification_url: null,
         bot_public: true,
         bot_require_code_grant: false,

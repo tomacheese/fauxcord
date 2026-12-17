@@ -12,6 +12,7 @@ Run integration tests for Discord bots and applications without connecting to th
 - **Snowflake IDs** — Automatically generates Discord-compatible IDs
 - **File attachments** — Supports file uploads via multipart/form-data
 - **Gateway (WebSocket)** — Identify / Heartbeat / Resume handshake and Dispatch events for messages, reactions, guilds, channels, members, and roles
+- **HTTP interactions** — Set an Interactions Endpoint URL and Fauxcord sends slash commands, button clicks and modal submits to your bot as Ed25519-signed HTTP requests, like real Discord (see [docs/test-api.md](./docs/test-api.md))
 
 ## Verified Library Compatibility
 
@@ -187,6 +188,22 @@ curl -X DELETE "http://localhost:3000/_test/setup/Bot%20mytoken123"
 curl http://localhost:3000/_test/messages/1234567890123456789
 ```
 
+### Send interactions to your bot over HTTP
+
+```bash
+# Use your bot's Interactions Endpoint URL; the response contains the
+# public key (verify_key) your bot checks signatures against
+curl -X PUT http://localhost:3000/_test/applications/1111111111111111111/interactions-endpoint \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://localhost:8080/interactions"}'
+
+# Click a button: Fauxcord signs the request, waits for the bot's answer
+# and applies it (e.g. UPDATE_MESSAGE edits the message)
+curl -X POST http://localhost:3000/_test/interactions \
+  -H "Content-Type: application/json" \
+  -d '{"application_id": "1111111111111111111", "type": 3, "custom_id": "my-button"}'
+```
+
 ## Environment Variables
 
 | Variable       | Default                 | Description                                             |
@@ -200,6 +217,7 @@ curl http://localhost:3000/_test/messages/1234567890123456789
 | `DISABLE_AUTH` | `false`                 | Set to `true` to accept any token                       |
 | `LATENCY_MS`   | `0`                     | Artificial latency added to all responses (ms)          |
 | `SEED_FILE`    | _(none)_                | Path to a JSON file loaded automatically at startup     |
+| `INTERACTION_TIMEOUT_MS` | `3000`        | How long Fauxcord waits for a bot's answer to an HTTP interaction (Discord: 3 s) |
 
 ### Using SEED_FILE
 
