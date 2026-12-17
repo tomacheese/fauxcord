@@ -41,7 +41,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@hono/node-server": "2.1.11",
+    "@hono/node-server": "2.1.12",
     "better-sqlite3": "13.2.0",
     "discord-api-types": "0.38.63",
     "hono": "4.13.26",
