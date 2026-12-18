@@ -16,7 +16,7 @@ repositories {
 }
 
 dependencies {
-    implementation("net.dv8tion:JDA:6.7.0")
+    implementation("net.dv8tion:JDA:6.8.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
     // JDA logs a "no SLF4J binding" warning without one; slf4j-simple silences it.
     implementation("org.slf4j:slf4j-simple:2.0.20")
