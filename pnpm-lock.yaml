@@ -187,7 +187,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: 2.1.13
-        version: 2.1.13(hono@4.13.27)
+        version: 2.1.13(hono@5.0.3)
       better-sqlite3:
         specifier: 13.2.0
         version: 13.2.0
@@ -195,8 +195,8 @@ importers:
         specifier: 0.38.64
         version: 0.38.64
       hono:
-        specifier: 4.13.27
-        version: 4.13.27
+        specifier: 5.0.3
+        version: 5.0.3
       ws:
         specifier: 8.23.2
         version: 8.23.2
@@ -1078,9 +1078,9 @@ packages:
     resolution: {integrity: sha512-iZyKG96/JwPz1N55vj2Ie2vXbhu440zfUfJvSwEqEbeLluk7NnapfGqa7LH0mOsnDxTF85Mx8/dyR6HfqcbmbQ==}
     engines: {node: '>=20'}
 
-  hono@4.13.27:
-    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
 
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
@@ -1841,9 +1841,9 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/node-server@2.1.13(hono@4.13.27)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 4.13.27
+      hono: 5.0.3
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -2448,7 +2448,7 @@ snapshots:
     dependencies:
       hookified: 1.15.1
 
-  hono@4.13.27: {}
+  hono@5.0.3: {}
 
   hookified@1.15.1: {}
 
