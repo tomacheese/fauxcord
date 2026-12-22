@@ -17,6 +17,7 @@ import {
   type MessageObject,
 } from './messages'
 import { createInteraction } from './interactions'
+import { deleteInteractionEndpoint } from './interaction-endpoints'
 import type { InteractionObject } from './interactions'
 
 /** Test setup request type */
@@ -222,6 +223,7 @@ export function deleteTestSetup(db: Database, token: string): boolean {
   db.prepare('DELETE FROM interactions WHERE application_id = ?').run(
     bot.user_id
   )
+  deleteInteractionEndpoint(db, bot.user_id)
   return true
 }
 
@@ -407,18 +409,90 @@ export function injectTestMessage(
 /** Request body accepted by POST /_test/interactions */
 export interface TestInteractionRequest {
   application_id: string
+  /**
+   * Interaction type: 2 APPLICATION_COMMAND (default), 3 MESSAGE_COMPONENT,
+   * 4 APPLICATION_COMMAND_AUTOCOMPLETE, 5 MODAL_SUBMIT
+   */
   type?: number
-  command_name: string
+  /** Command name (types 2 and 4) */
+  command_name?: string
   guild_id?: string
   channel_id?: string
   user_id?: string
+  /** Command option values (types 2 and 4) */
   options?: Record<string, unknown>[]
+  /** custom_id of the clicked component or submitted modal (types 3 and 5) */
+  custom_id?: string
+  /** Component type for type 3 (default: 2, button) */
+  component_type?: number
+  /** Selected values for select-menu components (type 3) */
+  values?: string[]
+  /** Submitted modal components (type 5) */
+  components?: Record<string, unknown>[]
+  /** Message the component belongs to (type 3) */
+  message_id?: string
 }
+
+/** Interaction types that are tied to a registered command */
+const COMMAND_INTERACTION_TYPES = new Set([2, 4])
+
+/** Interaction types driven by a custom_id instead of a command */
+const CUSTOM_ID_INTERACTION_TYPES = new Set([3, 5])
 
 /** Result of a test-interaction creation attempt */
 export type CreateTestInteractionResult =
   | { ok: true; interaction: InteractionObject }
-  | { ok: false; reason: 'unknown_command' }
+  | {
+      ok: false
+      reason: 'unknown_command' | 'unknown_message' | 'invalid_request'
+    }
+
+/**
+ * Simulates a component (type 3) or modal-submit (type 5) interaction.
+ * @param db - Database
+ * @param request - Test interaction request body
+ * @param baseUrl - Base URL (for the embedded source message)
+ * @returns The created interaction, or the reason it was rejected
+ */
+function createCustomIdInteraction(
+  db: Database,
+  request: TestInteractionRequest,
+  baseUrl?: string
+): CreateTestInteractionResult {
+  if (typeof request.custom_id !== 'string' || request.custom_id === '') {
+    return { ok: false, reason: 'invalid_request' }
+  }
+  if (
+    request.message_id &&
+    !db.prepare('SELECT 1 FROM messages WHERE id = ?').get(request.message_id)
+  ) {
+    return { ok: false, reason: 'unknown_message' }
+  }
+  const type = request.type ?? 3
+
+  const data: Record<string, unknown> =
+    type === 3
+      ? {
+          custom_id: request.custom_id,
+          component_type: request.component_type ?? 2,
+          ...(request.values && { values: request.values }),
+        }
+      : { custom_id: request.custom_id, components: request.components ?? [] }
+
+  const interaction = createInteraction(db, {
+    interactionId: generateSnowflake(),
+    applicationId: request.application_id,
+    token: randomBytes(48).toString('base64url'),
+    type,
+    guildId: request.guild_id,
+    channelId: request.channel_id,
+    data,
+    userId: request.user_id ?? generateSnowflake(),
+    messageId: type === 3 ? request.message_id : undefined,
+    baseUrl,
+  })
+  return { ok: true, interaction }
+}
 
 /** Minimal row shape needed to resolve a command by name */
 interface CommandIdRow {
@@ -430,14 +504,26 @@ interface CommandIdRow {
  * Discord client. Prefers a guild-scoped command match (when `guild_id` is
  * given) and falls back to a global command of the same name; a request
  * with no `guild_id` only ever matches a global command.
+ * Component (type 3) and modal-submit (type 5) interactions need no command
+ * and are identified by `custom_id` instead.
  * @param db - Database
  * @param request - Test interaction request body
- * @returns The created interaction, or unknown_command if no match exists
+ * @param baseUrl - Base URL (for the embedded source message)
+ * @returns The created interaction, or the reason it was rejected
  */
 export function createTestInteraction(
   db: Database,
-  request: TestInteractionRequest
+  request: TestInteractionRequest,
+  baseUrl?: string
 ): CreateTestInteractionResult {
+  const type = request.type ?? 2
+  if (CUSTOM_ID_INTERACTION_TYPES.has(type)) {
+    return createCustomIdInteraction(db, request, baseUrl)
+  }
+  if (!COMMAND_INTERACTION_TYPES.has(type) || !request.command_name) {
+    return { ok: false, reason: 'invalid_request' }
+  }
+
   const guildCommand = request.guild_id
     ? (db
         .prepare(
@@ -470,7 +556,7 @@ export function createTestInteraction(
     interactionId,
     applicationId: request.application_id,
     token: interactionToken,
-    type: request.type ?? 2,
+    type,
     guildId: request.guild_id,
     channelId: request.channel_id,
     commandId: command.id,

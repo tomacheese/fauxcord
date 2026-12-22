@@ -285,6 +285,7 @@ shape.
 | `DISABLE_AUTH` | `false`                 | Set `true` to bypass authentication                 |
 | `LATENCY_MS`   | `0`                     | Artificial latency added to all responses (ms)      |
 | `SEED_FILE`    | _(none)_                | Path to a JSON file loaded automatically at startup |
+| `INTERACTION_TIMEOUT_MS` | `3000` | Deadline for a bot's answer to an HTTP interaction (ms) |
 
 ---
 

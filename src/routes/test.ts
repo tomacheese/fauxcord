@@ -18,14 +18,32 @@ import {
 import type { TestInteractionRequest } from '../services/test-control'
 import { getChannelWebhooks } from '../services/webhooks'
 import { injectPollVote } from '../services/polls'
+import {
+  deleteInteractionEndpoint,
+  getInteractionEndpoint,
+  isInteractionEndpointUrl,
+  setInteractionEndpoint,
+  toInteractionEndpointObject,
+} from '../services/interaction-endpoints'
+import {
+  DEFAULT_INTERACTION_TIMEOUT_MS,
+  deliverInteractionOverHttp,
+  verifyInteractionEndpoint,
+} from '../services/interaction-delivery'
+import { isEd25519SeedHex } from '../lib/ed25519'
 
 /**
  * Creates the test control API routes.
  * @param db - Database
  * @param baseUrl - Base URL (used for injected message attachment URL generation)
+ * @param interactionTimeoutMs - Deadline for HTTP interaction responses
  * @returns Hono router instance
  */
-export function createTestRoutes(db: Database, baseUrl: string): Hono {
+export function createTestRoutes(
+  db: Database,
+  baseUrl: string,
+  interactionTimeoutMs = DEFAULT_INTERACTION_TIMEOUT_MS
+): Hono {
   const app = new Hono()
 
   // POST /_test/setup — Set up Bot, Guild, and Channel
@@ -147,13 +165,124 @@ export function createTestRoutes(db: Database, baseUrl: string): Hono {
 
   // POST /_test/interactions — Simulate an interaction against a registered
   // command, without a real Discord client.
+  // When the application has an Interactions Endpoint URL, the interaction
+  // is delivered over HTTP (signed) and this call waits for the endpoint's
+  // answer; otherwise it is dispatched over the Gateway.
   app.post('/_test/interactions', async (c) => {
     const body = await c.req.json<TestInteractionRequest>()
-    const result = createTestInteraction(db, body)
-    return result.ok
-      ? c.json(result.interaction, 201)
+    const result = createTestInteraction(db, body, baseUrl)
+    if (!result.ok) {
+      return result.reason === 'invalid_request'
+        ? c.json({ message: '400: Bad Request', code: 0 }, 400)
+        : c.json({ message: '404: Not Found', code: 0 }, 404)
+    }
+
+    const endpoint = getInteractionEndpoint(db, body.application_id)
+    if (!endpoint) {
+      c.header('X-Fauxcord-Interaction-Delivery', 'gateway')
+      return c.json(result.interaction, 201)
+    }
+
+    const delivery = await deliverInteractionOverHttp(
+      db,
+      endpoint,
+      result.interaction,
+      baseUrl,
+      interactionTimeoutMs
+    )
+    c.header('X-Fauxcord-Interaction-Delivery', 'http')
+    if (!delivery.ok) {
+      return c.json(
+        {
+          message: '502: Interaction delivery failed',
+          code: 0,
+          reason: delivery.reason,
+          ...(delivery.status !== undefined && { status: delivery.status }),
+          interaction: result.interaction,
+        },
+        502
+      )
+    }
+    return c.json(result.interaction, 201)
+  })
+
+  // PUT /_test/applications/:applicationId/interactions-endpoint — Set the
+  // Interactions Endpoint URL (and optionally the signing key)
+  app.put(
+    '/_test/applications/:applicationId/interactions-endpoint',
+    async (c) => {
+      const { applicationId } = c.req.param()
+      const payload = await c.req.json<{
+        url?: unknown
+        private_key?: unknown
+        verify?: unknown
+      }>()
+      if (
+        !isInteractionEndpointUrl(payload.url) ||
+        (payload.private_key !== undefined &&
+          !isEd25519SeedHex(payload.private_key)) ||
+        (payload.verify !== undefined && typeof payload.verify !== 'boolean')
+      ) {
+        return c.json({ message: '400: Bad Request', code: 0 }, 400)
+      }
+      const known = db
+        .prepare('SELECT 1 FROM bots WHERE user_id = ?')
+        .get(applicationId)
+      if (!known) return c.json({ message: '404: Not Found', code: 0 }, 404)
+
+      const previous = getInteractionEndpoint(db, applicationId)
+      const endpoint = setInteractionEndpoint(
+        db,
+        applicationId,
+        payload.url,
+        payload.private_key
+      )
+      if (payload.verify === true) {
+        const verification = await verifyInteractionEndpoint(
+          endpoint,
+          interactionTimeoutMs
+        )
+        if (!verification.ok) {
+          // Discord keeps the old setting when validation fails.
+          if (previous) {
+            setInteractionEndpoint(
+              db,
+              applicationId,
+              previous.url,
+              previous.privateKeySeed
+            )
+          } else {
+            deleteInteractionEndpoint(db, applicationId)
+          }
+          return c.json(
+            {
+              message: '400: Interactions endpoint URL could not be verified',
+              code: 0,
+              reason: verification.reason,
+            },
+            400
+          )
+        }
+      }
+      return c.json(toInteractionEndpointObject(endpoint))
+    }
+  )
+
+  // GET /_test/applications/:applicationId/interactions-endpoint
+  app.get('/_test/applications/:applicationId/interactions-endpoint', (c) => {
+    const endpoint = getInteractionEndpoint(db, c.req.param('applicationId'))
+    return endpoint
+      ? c.json(toInteractionEndpointObject(endpoint))
       : c.json({ message: '404: Not Found', code: 0 }, 404)
   })
+
+  // DELETE /_test/applications/:applicationId/interactions-endpoint — Go
+  // back to Gateway INTERACTION_CREATE delivery
+  app.delete('/_test/applications/:applicationId/interactions-endpoint', (c) =>
+    deleteInteractionEndpoint(db, c.req.param('applicationId'))
+      ? c.body(null, 204)
+      : c.json({ message: '404: Not Found', code: 0 }, 404)
+  )
 
   // POST /_test/polls/:messageId/votes — Inject a poll vote for testing
   app.post('/_test/polls/:messageId/votes', async (c) => {
