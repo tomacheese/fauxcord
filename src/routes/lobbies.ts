@@ -211,7 +211,7 @@ export function createLobbyRoutes(db: Database): Hono<AppEnv> {
     if (!lobby) return unknown(c, UNKNOWN_LOBBY, 'Unknown Lobby')
     if (lobby.owner_id !== botUser(c))
       return c.json(discordError(50_001, 'Missing Access', 403).body, 403)
-    const members = await c.req.json<unknown>().catch(() => [])
+    const members: unknown = await c.req.json().catch(() => [])
     if (!Array.isArray(members) || members.length === 0)
       return c.json(
         validationError({

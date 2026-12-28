@@ -9,6 +9,18 @@ import {
   updateStageInstance,
 } from '../services/stage-instances'
 
+interface CreatePayload {
+  channel_id?: string
+  topic?: string
+  privacy_level?: number | null
+  guild_scheduled_event_id?: string | null
+}
+
+interface UpdatePayload {
+  topic?: string
+  privacy_level?: number
+}
+
 const SNOWFLAKE = /^(0|[1-9][0-9]*)$/
 const bad = () =>
   validationError({
@@ -41,12 +53,9 @@ function validPrivacyLevel(value: unknown): value is 1 | 2 {
 export function createStageInstanceRoutes(db: Database): Hono<AppEnv> {
   const app = new Hono<AppEnv>()
   app.post('/stage-instances', async (c) => {
-    const payload: {
-      channel_id?: string
-      topic?: string
-      privacy_level?: number | null
-      guild_scheduled_event_id?: string | null
-    } = await c.req.json().catch(() => ({}))
+    const payload = await c.req
+      .json<CreatePayload>()
+      .catch((): CreatePayload => ({}))
     if (
       !payload.channel_id ||
       !SNOWFLAKE.test(payload.channel_id) ||
@@ -109,9 +118,9 @@ export function createStageInstanceRoutes(db: Database): Hono<AppEnv> {
   app.patch('/stage-instances/:channelId', async (c) => {
     const channelId = c.req.param('channelId')
     if (!SNOWFLAKE.test(channelId)) return c.json(bad(), 400)
-    const payload: { topic?: string; privacy_level?: number } = await c.req
-      .json()
-      .catch(() => ({}))
+    const payload = await c.req
+      .json<UpdatePayload>()
+      .catch((): UpdatePayload => ({}))
     if (
       payload.topic !== undefined &&
       (typeof payload.topic !== 'string' ||
