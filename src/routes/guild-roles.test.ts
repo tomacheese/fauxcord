@@ -265,10 +265,10 @@ describe('Guild Roles API', () => {
       db.prepare(
         `INSERT INTO roles (id, guild_id, name, permissions, position)
          VALUES (?, ?, '@everyone', ?, 0)`
-      ).run(guildId, guildId, VIEW.toString())
+      ).run(guildId, guildId, String(VIEW))
       seedRole(ROLE_ID)
       db.prepare('UPDATE roles SET permissions = ? WHERE id = ?').run(
-        SEND.toString(),
+        String(SEND),
         ROLE_ID
       )
       memberId = seedMember(db, guildId)
@@ -283,7 +283,7 @@ describe('Guild Roles API', () => {
       )
       expect(res.status).toBe(200)
       expect(await res.json()).toEqual({
-        permissions: (VIEW | SEND).toString(),
+        permissions: String(VIEW | SEND),
       })
     })
 
@@ -293,7 +293,7 @@ describe('Guild Roles API', () => {
       )
       expect(res.status).toBe(200)
       expect(await res.json()).toEqual({
-        permissions: (VIEW | SEND).toString(),
+        permissions: String(VIEW | SEND),
       })
     })
 

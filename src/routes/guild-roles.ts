@@ -175,7 +175,7 @@ export function createGuildRoleRoutes(db: Database): Hono {
       )
       return c.json(err.body, 404)
     }
-    return c.json({ permissions: permissions.toString() })
+    return c.json({ permissions: String(permissions) })
   })
 
   // GET /guilds/:guildId/permissions/role/:roleId — Computed role permissions
@@ -199,7 +199,7 @@ export function createGuildRoleRoutes(db: Database): Hono {
       )
       return c.json(err.body, 404)
     }
-    return c.json({ permissions: permissions.toString() })
+    return c.json({ permissions: String(permissions) })
   })
 
   return app

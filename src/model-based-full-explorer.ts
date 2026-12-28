@@ -798,15 +798,14 @@ async function runCli(arguments_: string[]): Promise<number> {
 }
 
 if (require.main === module) {
-  runCli(process.argv.slice(2)).then(
-    (code) => {
+  runCli(process.argv.slice(2))
+    .then((code) => {
       process.exitCode = code
-    },
-    (error: unknown) => {
+    })
+    .catch((error: unknown) => {
       process.stderr.write(
         `${error instanceof Error ? error.message : String(error)}\n`
       )
       process.exitCode = 1
-    }
-  )
+    })
 }

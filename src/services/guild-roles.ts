@@ -147,7 +147,7 @@ function normalizePermissions(value: string | number | undefined): string {
   if (typeof value === 'number') {
     return !Number.isFinite(value) || value < 0
       ? '0'
-      : Math.trunc(value).toString()
+      : String(Math.trunc(value))
   }
   const dotIndex = value.indexOf('.')
   const intPart = dotIndex === -1 ? value : value.slice(0, dotIndex)

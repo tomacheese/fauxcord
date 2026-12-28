@@ -127,7 +127,7 @@ export function createChannelPermissionRoutes(db: Database): Hono<AppEnv> {
             .body,
           404
         )
-      : c.json({ permissions: permissions.toString() })
+      : c.json({ permissions: String(permissions) })
   })
 
   // GET /channels/:channelId/permissions/role/:roleId — Computed role permissions
@@ -148,7 +148,7 @@ export function createChannelPermissionRoutes(db: Database): Hono<AppEnv> {
           discordError(DiscordErrorCode.UNKNOWN_ROLE, 'Unknown Role', 404).body,
           404
         )
-      : c.json({ permissions: permissions.toString() })
+      : c.json({ permissions: String(permissions) })
   })
 
   return app

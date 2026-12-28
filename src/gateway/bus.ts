@@ -67,7 +67,6 @@ class TypedGatewayBus extends EventEmitter {
    * @param payload - Event payload
    * @returns true if a listener existed
    */
-  // eslint-disable-next-line unicorn/no-useless-override -- narrows EventEmitter's untyped signature to GatewayBusEvents; not a no-op forward.
   emit<K extends keyof GatewayBusEvents>(
     event: K,
     payload: GatewayBusEvents[K]
@@ -81,7 +80,6 @@ class TypedGatewayBus extends EventEmitter {
    * @param listener - Listener function
    * @returns this
    */
-  // eslint-disable-next-line unicorn/no-useless-override -- narrows EventEmitter's untyped signature to GatewayBusEvents; not a no-op forward.
   on<K extends keyof GatewayBusEvents>(
     event: K,
     listener: (payload: GatewayBusEvents[K]) => void
@@ -95,7 +93,6 @@ class TypedGatewayBus extends EventEmitter {
    * @param listener - Listener function
    * @returns this
    */
-  // eslint-disable-next-line unicorn/no-useless-override -- narrows EventEmitter's untyped signature to GatewayBusEvents; not a no-op forward.
   off<K extends keyof GatewayBusEvents>(
     event: K,
     listener: (payload: GatewayBusEvents[K]) => void
