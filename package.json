@@ -43,7 +43,7 @@
   "dependencies": {
     "@hono/node-server": "2.1.13",
     "better-sqlite3": "13.2.0",
-    "discord-api-types": "0.38.64",
+    "discord-api-types": "0.38.65",
     "hono": "4.13.28",
     "ws": "8.23.4"
   }
