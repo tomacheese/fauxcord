@@ -33,7 +33,7 @@ let ownerId: string
  */
 function setRolePermissions(roleId: string, permissions: bigint): void {
   db.prepare('UPDATE roles SET permissions = ? WHERE id = ?').run(
-    permissions.toString(),
+    String(permissions),
     roleId
   )
 }
@@ -64,8 +64,8 @@ function overwrite(
 ): void {
   putChannelOverwrite(db, channelId, id, {
     type,
-    allow: allow.toString(),
-    deny: deny.toString(),
+    allow: String(allow),
+    deny: String(deny),
   })
 }
 

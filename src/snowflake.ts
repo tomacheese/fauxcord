@@ -44,7 +44,7 @@ export function generateSnowflake(): string {
   const id =
     (timestamp << 22n) | (WORKER_ID << 17n) | (PROCESS_ID << 12n) | increment
 
-  return id.toString()
+  return String(id)
 }
 
 /**

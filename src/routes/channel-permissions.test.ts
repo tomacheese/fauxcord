@@ -156,14 +156,14 @@ describe('Channel computed permissions API', () => {
     db.prepare(
       `INSERT INTO roles (id, guild_id, name, permissions, position)
        VALUES (?, ?, '@everyone', ?, 0)`
-    ).run(guildId, guildId, (VIEW | SEND).toString())
+    ).run(guildId, guildId, String(VIEW | SEND))
     channelId = seedChannel(db, guildId)
     memberId = seedMember(db, guildId)
     roleId = seedRole(db, guildId)
     putChannelOverwrite(db, channelId, guildId, {
       type: 0,
       allow: '0',
-      deny: SEND.toString(),
+      deny: String(SEND),
     })
   })
 
@@ -176,13 +176,13 @@ describe('Channel computed permissions API', () => {
       `/channels/${channelId}/permissions/member/${memberId}`
     )
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ permissions: VIEW.toString() })
+    expect(await res.json()).toEqual({ permissions: String(VIEW) })
   })
 
   it('GET role returns the cascaded permissions as a decimal string', async () => {
     const res = await get(`/channels/${channelId}/permissions/role/${roleId}`)
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ permissions: VIEW.toString() })
+    expect(await res.json()).toEqual({ permissions: String(VIEW) })
   })
 
   it('accepts the implicit query parameter without changing the result', async () => {
@@ -190,7 +190,7 @@ describe('Channel computed permissions API', () => {
       `/channels/${channelId}/permissions/member/${memberId}?implicit=true`
     )
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ permissions: VIEW.toString() })
+    expect(await res.json()).toEqual({ permissions: String(VIEW) })
   })
 
   it.each(['member', 'role'])(

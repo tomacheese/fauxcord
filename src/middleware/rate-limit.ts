@@ -32,7 +32,7 @@ export const rateLimitMiddleware = async (
 
   c.header('X-RateLimit-Limit', '5')
   c.header('X-RateLimit-Remaining', '4')
-  c.header('X-RateLimit-Reset', resetTime.toString())
+  c.header('X-RateLimit-Reset', String(resetTime))
   c.header('X-RateLimit-Reset-After', '1.000')
   c.header('X-RateLimit-Bucket', bucket)
   c.header('X-RateLimit-Scope', 'user')
